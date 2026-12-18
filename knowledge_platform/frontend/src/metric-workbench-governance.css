@@ -1,0 +1,55 @@
+.mw-workbench-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--zh-border, #dcdcdc);
+}
+.mw-workbench-bar nav.mw-tabs { margin: 0; border: 0; }
+.mw-workbench-bar > a { color: var(--zh-muted, #595959); font-size: 13px; text-underline-offset: 3px; }
+.metric-workbench .mw-governance-tabs {
+  display: inline-flex;
+  max-width: 100%;
+  margin: 16px 0;
+  padding: 3px;
+  border: 1px solid var(--mw-line);
+  border-radius: 6px;
+  background: var(--mw-soft);
+}
+.metric-workbench .mw-governance-tabs a { padding: 5px 16px; border-radius: 4px; text-decoration: none; }
+.metric-workbench .mw-governance-tabs a[aria-current="page"] {
+  background: var(--mw-panel);
+  color: var(--mw-ink);
+  box-shadow: 0 0 0 1px var(--mw-line);
+  font-weight: 620;
+}
+.mw-version-layout, .mw-source-layout { display: grid; grid-template-columns: minmax(210px, 27%) minmax(0, 1fr); gap: 18px; align-items: start; }
+.metric-workbench .mw-version-index { padding: 16px; border: 1px solid var(--mw-line); border-radius: 8px; }
+.metric-workbench .mw-version-index .mw-heading { margin-top: 0; align-items: center; }
+.metric-workbench .mw-version-index h2 { font-size: 17px; }
+.metric-workbench .mw-version-index h3 { margin: 16px 0 6px; color: var(--mw-muted); font-size: 13px; }
+.metric-workbench .mw-version-index ul { list-style: none; padding: 0; }
+.metric-workbench .mw-source-layout .mw-version-index ul { margin-block: 12px; }
+.metric-workbench .mw-source-layout .mw-version-index { max-height: 62vh; overflow: auto; }
+.metric-workbench .mw-version-index li + li { border-top: 1px solid var(--mw-line); }
+.metric-workbench .mw-version-index li a {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-inline-start: 2px solid transparent;
+  text-decoration: none;
+}
+.metric-workbench .mw-version-index a[aria-current="page"] { background: var(--mw-soft); border-inline-start-color: var(--mw-ink); }
+.metric-workbench .mw-version-index a:hover strong { text-decoration: underline; }
+.metric-workbench .mw-version-index small { color: var(--mw-muted); }
+.metric-workbench .mw-version-detail { min-width: 0; }
+.metric-workbench .mw-version-detail > :first-child { margin-top: 0; }
+.metric-workbench .mw-publication-actions { margin-block: 10px 16px; }
+.metric-workbench .mw-definition { margin: 10px 0; padding: 10px 12px; border-inline-start: 2px solid var(--mw-line); background: var(--mw-soft); white-space: pre-wrap; }
+.metric-workbench.mw-legacy-header { padding-bottom: 0; }
+.mw-legacy-source-panel { max-width: 1120px; margin-inline: auto; }
+@media (max-width: 740px) {
+  .mw-version-layout, .mw-source-layout { grid-template-columns: minmax(0, 1fr); }
+  .metric-workbench .mw-version-index, .metric-workbench .mw-source-layout .mw-version-index { max-height: 18rem; overflow: auto; }
+}

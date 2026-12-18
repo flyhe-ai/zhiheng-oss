@@ -1,0 +1,45 @@
+.metric-rule-details.ant-descriptions-bordered > .ant-descriptions-view > table {
+  width: 100%;
+  table-layout: fixed;
+}
+.metric-rule-details .ant-descriptions-view > table > colgroup > col:first-child,
+.metric-rule-details .ant-descriptions-view > table > tbody > tr > th:first-child {
+  width: 96px;
+  box-sizing: border-box;
+  vertical-align: top;
+}
+.metric-rule-details .ant-descriptions-item-content {
+  overflow-wrap: anywhere;
+}
+.metric-filter-rules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+  color: var(--zh-ink);
+  overflow-wrap: anywhere;
+}
+.metric-filter-rules h4, .metric-filter-rules p, .metric-filter-rules ul {
+  margin: 0;
+}
+.metric-filter-rules h4 {
+  margin-bottom: 3px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.metric-filter-rules section + section {
+  padding-top: 8px;
+  border-top: 1px solid var(--zh-border);
+}
+.metric-filter-scope + .metric-filter-scope { margin-top: 6px; }
+.metric-filter-scope-name, .metric-filter-note { color: var(--zh-muted); }
+.metric-filter-rules ul { padding-inline-start: 1.2em; }
+.metric-filter-rules li { line-height: 1.65; }
+.metric-filter-option { margin-inline-end: 0.6em; font-weight: 600; }
+.metric-filter-disclosure > summary { cursor: pointer; }
+.metric-filter-disclosure > summary:focus-visible { outline: 2px solid var(--zh-focus); }
+.metric-filter-original { display: block; margin-block: 4px; padding: 6px 10px; background: var(--zh-subtle); }
+.metric-filter-rules code, .metric-rule-details code, pre.ec-directory-sql {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,133 @@
+/* The entry and exit are the same control, so keyboard focus survives the switch. */
+.appearance-switch .workspace-skin-switch { margin-inline-start: 3px; border-inline-start-color: var(--zh-border); }
+@media (max-width: 380px) {
+  .auth-page > .appearance-switch button, .drawer-utilities .appearance-switch button {
+    min-width: 34px; padding-inline: 4px;
+  }
+  .appearance-switch .workspace-skin-switch { margin-inline-start: 0; padding-inline: 5px; }
+  .topbar { padding-inline: 8px; gap: 4px; }
+  .topbar :is(.workspace-crumb, .workspace-utilities) { gap: 4px; }
+  .topbar .appearance-switch { gap: 0; }
+  .topbar .appearance-switch button { min-width: 31px; padding-inline: 3px; font-size: 12px; }
+}
+@media (max-width: 345px) {
+  .auth-page > .appearance-switch { right: 10px; gap: 0; }
+  .auth-page > .appearance-switch button { min-width: 31px; padding-inline: 3px; font-size: 12px; }
+}
+
+/* Additional colors have a role only in the trial. Classic screens keep their own geometry and tokens. */
+html[data-workspace-skin="motion"] {
+  --motion-green: #91debd;
+  --motion-green-bg: #1a302b;
+  --motion-amber-line: #796045;
+  --motion-ease: cubic-bezier(.2,.74,.22,1);
+}
+[data-workspace-skin="motion"] .topbar { background: var(--zh-navigation); }
+[data-workspace-skin="motion"] .top-mode i { background: var(--motion-green); }
+[data-workspace-skin="motion"] .appearance-switch { background: var(--zh-canvas); }
+[data-workspace-skin="motion"] .appearance-switch .workspace-skin-switch {
+  background: var(--zh-brand-soft); border-color: var(--motion-amber-line); color: var(--zh-brand); font-weight: 600;
+}
+[data-workspace-skin="motion"] .sidebar nav button[aria-current="page"],
+[data-workspace-skin="motion"] .conversation-row.selected {
+  color: var(--zh-brand); box-shadow: inset 2px 0 var(--zh-brand); background: var(--zh-brand-soft);
+}
+[data-workspace-skin="motion"] .conversation-row.selected .conversation-title { color: var(--zh-brand); }
+[data-workspace-skin="motion"] .workspace-crumb b { letter-spacing: .01em; }
+[data-workspace-skin="motion"] .sidebar .new-conversation {
+  border-color: var(--zh-border); background: var(--zh-paper);
+}
+
+/* Existing chat states and receipts remain the source of every status on screen. */
+[data-workspace-skin="motion"] .chat-workspace { width: min(100%, 860px); }
+[data-workspace-skin="motion"] .chat-user-message {
+  padding: 12px 17px; border-color: #7772da; border-radius: 15px 15px 4px 15px;
+  color: #fff; background: linear-gradient(115deg, #6056cf, #544bbc);
+}
+[data-workspace-skin="motion"] .chat-assistant-message {
+  padding: clamp(13px, 2.3vw, 24px); border-color: var(--zh-border); background: var(--zh-paper);
+}
+[data-workspace-skin="motion"] .chat-assistant-heading { color: var(--zh-ink); }
+[data-workspace-skin="motion"] .chat-assistant-icon { color: var(--zh-brand); background: var(--zh-brand-soft); }
+[data-workspace-skin="motion"] .chat-workspace .chat-composer {
+  background: var(--zh-paper); border-color: var(--zh-control-border);
+}
+[data-workspace-skin="motion"] .chat-workspace .chat-composer:focus-within {
+  border-color: var(--zh-focus); box-shadow: 0 0 0 3px rgb(177 166 255 / 12%);
+}
+[data-workspace-skin="motion"] .chat-workspace {
+  --chat-warning-ink: var(--zh-brand); --chat-warning-paper: var(--zh-brand-soft);
+  --chat-warning-border: var(--motion-amber-line);
+}
+[data-workspace-skin="motion"] :is(.chat-state-positive, .chat-fact-confirmed) {
+  color: var(--motion-green); border-color: #38594f; background: var(--motion-green-bg);
+}
+[data-workspace-skin="motion"] :is(.chat-query-plan, .chat-query-result, .chat-sql-draft) { background: var(--zh-subtle); }
+[data-workspace-skin="motion"] .chat-query-plan { border-top-width: 1px; border-inline-start: 2px solid var(--zh-brand); }
+[data-workspace-skin="motion"] .chat-disclosure > summary { color: var(--zh-ink); }
+
+/* Metric catalog and detail share the same surfaces as the conversation. */
+[data-workspace-skin="motion"] .metric-showcase { background: transparent; }
+[data-workspace-skin="motion"] .mw-workbench-bar nav a[aria-current="page"] { color: var(--zh-brand); }
+[data-workspace-skin="motion"] .ms-toolbar { border: 1px solid var(--zh-border); border-radius: 10px; background: var(--zh-navigation); }
+[data-workspace-skin="motion"] .metric-showcase .ms-topic[aria-pressed="true"] {
+  border-color: var(--motion-amber-line); color: var(--zh-brand); background: var(--zh-brand-soft);
+}
+[data-workspace-skin="motion"] .metric-showcase .ec-family-node { padding: 10px 12px; border-radius: 9px; }
+[data-workspace-skin="motion"] .metric-showcase .ec-family-node.selected {
+  border-color: var(--motion-amber-line); background: var(--zh-brand-soft); box-shadow: inset 2px 0 var(--zh-brand);
+}
+[data-workspace-skin="motion"] .metric-showcase .ec-family-node.selected .ec-node-title button { color: var(--zh-brand); }
+[data-workspace-skin="motion"] .metric-showcase .ec-node-formula { line-height: 1.6; }
+[data-workspace-skin="motion"] .ms-detail { padding: clamp(14px, 2vw, 24px); border-radius: 13px; background: var(--zh-paper); }
+[data-workspace-skin="motion"] .ms-definition { border-inline-start-color: var(--zh-brand); }
+[data-workspace-skin="motion"] .ms-tabs {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
+  width: min(100%, 345px); padding: 3px; margin: 14px 0 8px;
+  border: 1px solid var(--zh-border); border-radius: 9px; background: var(--zh-canvas);
+}
+[data-workspace-skin="motion"] .ms-tabs::before {
+  position: absolute; z-index: -1; inset: 3px auto 3px 3px; width: calc((100% - 6px) / 3);
+  border-radius: 6px; background: var(--zh-hover); content: "";
+}
+[data-workspace-skin="motion"] .ms-tabs:has(> button:nth-child(2)[aria-selected="true"])::before { transform: translateX(100%); }
+[data-workspace-skin="motion"] .ms-tabs:has(> button:nth-child(3)[aria-selected="true"])::before { transform: translateX(200%); }
+[data-workspace-skin="motion"] .ms-tabs button[aria-selected="true"]::after { content: none; }
+[data-workspace-skin="motion"] .ms-detail-tabs .ms-tabs button { min-height: 34px; border-radius: 6px; }
+[data-workspace-skin="motion"] .metric-workbench .mw-version-index { background: var(--zh-paper); }
+[data-workspace-skin="motion"] .metric-workbench .mw-version-index a[aria-current="page"] {
+  border-inline-start-color: var(--zh-brand); background: var(--zh-brand-soft); color: var(--zh-brand);
+}
+
+@media (min-width: 1240px) {
+  [data-workspace-skin="motion"] .ms-content:has(> .ec-family:first-child + .ms-detail) {
+    display: grid; grid-template-columns: minmax(280px, 35%) minmax(0, 1fr);
+    grid-template-areas: "list detail" "list graph"; align-items: start; gap: 20px;
+  }
+  [data-workspace-skin="motion"] .ms-content > .ec-family { grid-area: list; }
+  [data-workspace-skin="motion"] .ms-content > .ms-detail { grid-area: detail; }
+  [data-workspace-skin="motion"] .ms-content > .ms-graph { grid-area: graph; margin: 0; }
+}
+@media (pointer: coarse) {
+  [data-workspace-skin="motion"] .ms-detail-tabs .ms-tabs button { min-height: 44px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-workspace-skin="motion"] .ms-tabs::before { transition: transform 220ms var(--motion-ease); }
+  [data-workspace-skin="motion"] :is(.ms-panel:not([hidden]), .chat-query-plan, .chat-query-result) {
+    animation: zh-motion-enter 170ms var(--motion-ease);
+  }
+  [data-workspace-skin="motion"] :is(.ec-family-node, .sidebar nav button, .conversation-row, .mw-version-index a, .appearance-switch button) {
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+  @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    [data-workspace-skin="motion"] .chat-disclosure::details-content {
+      interpolate-size: allow-keywords; block-size: 0; overflow: clip;
+      transition: block-size 190ms var(--motion-ease), content-visibility 190ms allow-discrete;
+    }
+    [data-workspace-skin="motion"] .chat-disclosure[open]::details-content { block-size: auto; }
+  }
+}
+@keyframes zh-motion-enter {
+  from { opacity: .75; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}

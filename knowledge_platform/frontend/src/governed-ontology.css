@@ -1,0 +1,294 @@
+/* Business page surfaces use the shared ZhiHeng palette. Semantic status tags retain their meaning. */
+.governed-ontology .ant-card-body > p  {
+  
+  max-width: 880px;
+  
+  color: var(--zh-muted);
+  
+}
+
+
+.governed-ontology-modal .ant-modal-body  {
+  
+  max-height: calc(100vh - 180px);
+  
+  overflow-y: auto;
+  
+  padding-inline: 24px;
+  
+}
+
+
+.governed-ontology-modal .ant-form-item  {
+  
+  margin-bottom: 14px;
+  
+}
+
+
+.governance-candidate-note  {
+  
+  margin-top: 16px;
+  
+  color: var(--zh-muted);
+  
+  font-size: 13px;
+  
+}
+
+
+@media (max-width: 767px)  {
+  
+  .governed-ontology-modal .ant-modal  {
+  
+    max-width: calc(100vw - 16px);
+  
+    margin-inline: auto;
+  
+  }
+
+
+  .governed-ontology-modal .ant-modal-body  {
+  
+    max-height: calc(100dvh - 150px);
+  
+    padding-inline: 12px;
+  
+  }
+
+}
+
+
+.ontology-governance-flow  {
+  
+  display: grid;
+  
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  
+  gap: 12px;
+  
+  margin: 18px 0;
+  
+}
+
+
+.ontology-governance-step  {
+  
+  display: flex;
+  
+  align-items: center;
+  
+  gap: 10px;
+  
+  min-width: 0;
+  
+  padding: 14px;
+  
+  border: 1px solid var(--zh-border);
+  
+  border-radius: 12px;
+  
+  background: var(--zh-paper);
+  
+}
+
+
+.ontology-governance-number  {
+  
+  display: grid;
+  
+  flex: 0 0 28px;
+  
+  width: 28px;
+  
+  height: 28px;
+  
+  place-items: center;
+  
+  border-radius: 50%;
+  
+  background: var(--zh-brand-soft);
+  
+  color: var(--zh-brand);
+  
+  font-weight: 700;
+  
+}
+
+
+.ontology-governance-step > div  {
+  
+  display: grid;
+  
+  flex: 1;
+  
+  min-width: 0;
+  
+  gap: 3px;
+  
+}
+
+
+.ontology-governance-step small  {
+  
+  color: var(--zh-muted);
+  
+  line-height: 1.45;
+  
+}
+
+
+@media (max-width: 900px)  {
+  
+  .ontology-governance-flow  {
+  
+    grid-template-columns: 1fr;
+  
+  }
+
+}
+
+
+@media (max-width: 520px)  {
+  
+  .ontology-governance-step  {
+  
+    align-items: flex-start;
+  
+    flex-wrap: wrap;
+  
+  }
+
+
+  .ontology-governance-step > div  {
+  
+    flex-basis: calc(100% - 44px);
+  
+  }
+
+
+  .ontology-governance-step > button  {
+  
+    margin-left: 38px;
+  
+  }
+
+}
+
+
+.revision-definition .ant-descriptions-item-label  {
+   width: 8em;
+   }
+
+.revision-definition .ant-descriptions-item-content  {
+   overflow-wrap: anywhere;
+   }
+
+.revision-list  {
+   margin: 0;
+   padding-inline-start: 1.5em;
+   }
+
+.revision-list > li + li  {
+   margin-top: .65em;
+   }
+
+.revision-fields  {
+   display: grid;
+   grid-template-columns: minmax(5em, auto) 1fr;
+   gap: .25em .8em;
+   margin: .35em 0;
+   }
+
+.revision-fields dt  {
+   color: var(--zh-muted);
+   }
+
+.revision-fields dd  {
+   min-width: 0;
+   margin: 0;
+   }
+
+
+.repository-join-review  {
+   margin-block: 12px;
+   overflow-wrap: anywhere;
+   }
+
+.repository-join-review h4  {
+   margin: 18px 0 6px;
+   }
+
+.repository-join-review .join-evidence  {
+   padding-block: 6px;
+   border-bottom: 1px solid var(--zh-border);
+   }
+
+.repository-join-review summary  {
+   cursor: pointer;
+   }
+
+.repository-join-review .join-pair  {
+   padding: 6px 12px;
+   margin-block: 6px;
+   border-inline-start: 2px solid var(--zh-border);
+   }
+
+.governed-ontology { min-width: 0; font-size: 14px; line-height: 1.8; }
+.governed-ontology .ant-card-head-title { white-space: normal; }
+.ontology-governance-flow { gap: 16px; margin-block: 24px; }
+.ontology-governance-step { align-items: flex-start; flex-wrap: wrap; padding: 18px; border-radius: 14px; }
+.ontology-governance-step > div { flex-basis: calc(100% - 44px); }
+.ontology-governance-step > button { margin-left: 38px; }
+.ontology-governance-step small { font-size: 13px; line-height: 1.75; }
+.governance-candidate-note { font-size: 14px; line-height: 1.8; }
+.governed-ontology-modal .ant-modal-body { padding: 8px 4px; overscroll-behavior: contain; }
+.governed-ontology-modal .ant-form-item { margin-bottom: 20px; }
+.governed-ontology-modal .ant-form-item-label > label { font-weight: 550; }
+.governed-ontology-modal .ant-space { flex-wrap: wrap; }
+.governed-ontology .ant-table-content { overflow-x: auto; }
+.revision-definition .ant-descriptions-item-content { line-height: 1.85; }
+.revision-list { padding-inline-start: 20px; }
+.revision-list > li { padding: 10px 12px; border-radius: 10px; background: var(--zh-canvas); }
+.revision-fields { gap: 8px 14px; }
+.repository-join-review .join-evidence { padding: 14px; margin-block: 12px; border: 1px solid var(--zh-border); border-radius: 12px; background: var(--zh-paper); }
+.repository-join-review .join-pair { padding: 12px 16px; background: var(--zh-canvas); border-color: var(--zh-brand); }
+@media (max-width: 740px) {
+  .governed-ontology .ant-card-head-wrapper { flex-wrap: wrap; align-items: flex-start; gap: 10px; padding-block: 12px; }
+  .governed-ontology .ant-card-head-title { flex-basis: 100%; }
+  .governed-ontology .ant-card-extra { margin: 0; max-width: 100%; }
+  .governed-ontology .ant-card-extra .ant-space { flex-wrap: wrap; }
+  .governed-ontology-modal .ant-modal-body { padding-inline: 0; max-height: calc(100dvh - 160px); }
+  .revision-fields { grid-template-columns: 1fr; gap: 4px; }
+  .revision-fields dd { margin-bottom: 8px; }
+}
+
+/* Portaled candidate dialogs require their own scope. Status colors are untouched. */
+:is(.ontology-candidate-modal, .governance-detail-modal) .ant-modal-body { font-size: 14px; line-height: 1.85; overflow-wrap: anywhere; }
+:is(.ontology-candidate-modal, .governance-detail-modal) .ant-space { flex-wrap: wrap; }
+:is(.ontology-candidate-modal, .candidate-overview) blockquote {
+  margin: 12px 0; padding: 14px 18px; border-left: 3px solid var(--zh-brand);
+  background: var(--zh-brand-soft); border-radius: 0 10px 10px 0; line-height: 1.85;
+}
+:is(.ontology-candidate-modal, .candidate-overview) blockquote small { font-size: 12px; color: var(--zh-muted); }
+.candidate-overview .ant-card { border-radius: 12px; }
+.candidate-expanded { padding: 16px; background: var(--zh-canvas); border-radius: 12px; }
+.candidate-expanded-evidence { margin-top: 16px; }
+@media (max-width: 740px) {
+  :is(.ontology-candidate-modal, .governance-detail-modal) .ant-table-content { overflow-x: auto; }
+  .candidate-expanded { padding: 12px; }
+}
+
+.governance-list-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+}
+.governance-list-filters .ant-input-affix-wrapper {
+  flex: 1 1 230px;
+  min-width: 0;
+  max-width: 340px;
+}
+.governance-list-filters .ant-select { min-width: 125px; }

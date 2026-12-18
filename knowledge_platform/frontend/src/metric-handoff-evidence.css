@@ -1,0 +1,9 @@
+.metric-handoff-proof { margin-block: 16px; overflow-wrap: anywhere; }
+.metric-handoff-proof dl { margin: 8px 0; }
+.metric-handoff-proof dt { color: var(--zh-muted); }
+.metric-handoff-proof dd { margin: 0 0 6px; }
+.metric-handoff-proof ul { margin: 0; padding-inline-start: 20px; }
+.metric-handoff-branch { border-top: 1px solid var(--zh-border); padding-top: 10px; }
+.metric-handoff-proof summary { cursor: pointer; margin-block: 8px; }
+.metric-handoff-proof code { white-space: pre-wrap; }
+.metric-handoff-proof pre { max-height: 24rem; overflow: auto; white-space: pre-wrap; padding: 12px; background: var(--zh-subtle); }

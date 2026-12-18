@@ -1,0 +1,151 @@
+version: 1
+scope: 电商交易与资金 · 类型模型
+sources:
+  domain: {path: CONTEXT.md, locator: Payment Leg / Refund Transaction / After-Sales Case}
+  archive: {path: semantic_platform/model.yaml, locator: dimensions}
+  vocabulary: {path: examples/demo/terms.md, locator: 电商三流对账分析用语}
+  contract: {path: examples/demo/funds.md, locator: 已确认口径、接口字段与待确认事项}
+  entities: {path: semantic_layer/shared/entities.yaml, locator: entities}
+  relations: {path: semantic_layer/shared/relations.yaml, locator: relations}
+  decisions: {path: knowledge_platform/contracts/ecommerce-decisions.yaml, locator: refund_amount}
+  plan: {path: knowledge_platform/contracts/ontology-v1.md, locator: 动作与验收约定}
+  glossary: {path: glossary.yaml, locator: enums}
+  concepts: {path: semantic_layer/shared/concepts.yaml, locator: concepts}
+  dimensions: {path: semantic_layer/shared/dimensions.yaml, locator: dimensions}
+  scenario: {path: semantic_layer/scenarios/ecommerce_core/semantic.yaml, locator: required_entities / required_dimensions / metrics}
+types:
+  - id: order
+    label: 电商订单
+    kind: 交易对象
+    definition: 用户在电商平台形成的交易对象。订单状态变化不产生新订单，平台父子单与供应链根子单分别识别。
+    identity: 来源系统 + 租户或平台 + 订单标识；跨系统归一规则待核验
+    entity: ec_order
+    mapping_note: 现有表以 new_order_no 为归一订单号；不据此断言跨租户永久唯一。订单对象不等于商品行或支付笔数。
+    sources: [vocabulary, entities]
+    properties: []
+  - id: payment
+    label: 支付分笔
+    kind: 资金事实
+    definition: 一次独立处理的支付组成部分。组合支付可有多个分笔，预付款请求不证明支付成功。
+    identity: 调用方 + 资方 + 支付流水；事件幂等键与流水身份分别校验
+    mapping_note: 当前仅展示示例支付接口契约属性；未绑定电商全渠道支付物理表，不把历史归档视为实时支付实例。
+    sources: [vocabulary, domain, contract]
+    properties:
+      - {id: transaction_no, label: 支付流水标识, field: installmentTransactionNo, kind: 接口契约, mapping_status: reference}
+      - {id: amount, label: 用户实付金额（元）, field: paidAmount, kind: 接口契约, mapping_status: reference}
+      - {id: success_time, label: 支付成功时间, field: paymentTime, kind: 接口契约, mapping_status: reference}
+      - {id: funder_id, label: 资方标识, field: funderId, kind: 接口契约, mapping_status: reference}
+  - id: refund
+    label: 退款流水
+    kind: 资金事实
+    definition: 一次实际退款资金事实。退款请求、售后状态与实际退款分别建模；首批金额采用成功且有效的退款流水。
+    identity: 来源系统 + 退款流水标识；示例渠道 来源主键为 id，跨渠道身份未统一
+    entity: ec_refund
+    mapping_note: 示例渠道 的 refund_time 为申请时间；示例支付契约 refundedAt 是另一来源的成功时间，不能直接替换。成功时间映射与全渠道覆盖待核查。
+    sources: [vocabulary, contract, entities, decisions]
+    properties:
+      - {id: success_time, label: 退款成功时间, field: null, kind: 逻辑属性, mapping_status: unmapped, note: 现有 示例渠道 候选表未找到已证实的成功时间；不得以申请或通知时间代替}
+      - {id: original_payment, label: 原支付关联, field: originalInstallmentTransactionNo + originalFunderId, kind: 示例支付接口契约, mapping_status: reference, note: 不能据此推断 示例渠道 表存在同名字段}
+  - id: aftersale
+    label: 售后单
+    kind: 业务流程
+    definition: 取消、退货、换货或退款的处理过程。一个售后过程可能尚未形成退款，也可能涉及多笔退款。
+    identity: 来源系统 + 售后标识；不同售后申请不能仅按订单号合并
+    entity: ec_after_sales
+    mapping_note: 当前数仓映射仅保留每订单最新售后记录，主键 order_no 是快照粒度，不能代替完整售后对象身份或累计退款流水。
+    sources: [vocabulary, domain, entities, decisions]
+    properties: []
+  - id: shop
+    label: 店铺
+    kind: 业务主体
+    definition: 在调用方及平台范围内识别的经营主体；同名店铺不自动合并。
+    identity: 调用方 + 平台 + 店铺标识
+    mapping_note: 目前只有参考业务身份与接口模型，未绑定独立店铺实体表。
+    sources: [contract, archive, plan]
+    properties:
+      - {id: client, label: 调用方, field: null, kind: 逻辑属性, mapping_status: unmapped}
+      - {id: platform, label: 平台标识, field: null, kind: 逻辑属性, mapping_status: unmapped}
+      - {id: shop_id, label: 店铺标识, field: null, kind: 逻辑属性, mapping_status: unmapped}
+      - {id: name, label: 店铺名称, field: null, kind: 逻辑属性, mapping_status: unmapped}
+  - id: funder
+    label: 资方
+    kind: 资金参与方
+    definition: 参与支付或退款的资金方。ID 与名称共同作为历史归档分组依据，名称本身不是身份。
+    identity: 来源系统 + 资方标识
+    mapping_note: 示例支付接口 funderId 仅为当前参考范围；未映射全部电商支付渠道。
+    sources: [contract, archive, plan]
+    properties:
+      - {id: funder_id, label: 资方标识, field: funderId, kind: 接口契约, mapping_status: reference}
+      - {id: name, label: 资方名称, field: null, kind: 逻辑属性, mapping_status: unmapped}
+relations:
+  - {id: order_shop, source: order, target: shop, label: 归属店铺, cardinality: 待核验, scope: 参考业务范围, constraint: 按完整调用方与平台身份关联；不得按名称合并, sources: [plan, contract]}
+  - {id: payment_order, source: payment, target: order, label: 支付对应订单, cardinality: 待核验, scope: 示例支付参考模型, constraint: 关联不等于按商品行分摊；一笔支付跨多行不得重复计款, sources: [vocabulary, domain, contract]}
+  - {id: refund_payment, source: refund, target: payment, label: 引用原支付, cardinality: 待核验, scope: 示例支付接口；示例渠道 映射未核验, constraint: 原支付流水号与资方共同匹配；缺失关联要保留退款事实, sources: [contract]}
+  - {id: aftersale_refund, source: aftersale, target: refund, label: 可能产生退款, cardinality: '0..N', scope: 业务过程参考；物理映射待核验, constraint: 售后不等于资金流水；每订单最新售后快照不能还原全部售后与退款关系, sources: [vocabulary, domain, entities, decisions]}
+  - {id: payment_funder, source: payment, target: funder, label: 经由资方, cardinality: 待核验, scope: 示例支付参考模型, constraint: 支付分笔按独立流水处理；组合支付不能当成单一资金事实, sources: [vocabulary, domain, contract]}
+  - {id: order_refund, source: order, target: refund, label: 关联退款流水, cardinality: '1:N（来源声明）', scope: 电商共享语义, constraint: 来源以 order_no 关联；仍须验证租户边界、分区及关联前后金额守恒, semantic_relation: ec_order_to_ec_refund, sources: [relations]}
+  - {id: order_aftersale, source: order, target: aftersale, label: 关联售后过程, cardinality: 业务基数待核验, scope: 电商共享语义与业务过程, constraint: 物理关系只是一单最新一条，不代表业务上一单只有一次售后, semantic_relation: ec_order_to_ec_after_sales, sources: [relations, entities]}
+actions:
+  - id: valid_orders
+    label: 预览有效订单统计
+    subjects: [order]
+    availability: available
+    effect: navigate_only
+    target_metric: ec_valid_order_cnt
+    input: 业务起止日期、单一快照分区
+    output: SQL 预览；审核人主动执行后生成试算回执
+    precondition: 进入查询页后仍须预览；执行仅允许 admin/reviewer
+    sources: [plan]
+  - id: refund_metrics
+    label: 检查退款金额口径
+    subjects: [refund, aftersale]
+    availability: available
+    effect: navigate_only
+    target_metric: ec_refund_amount
+    input: 退款金额指标定义
+    output: 成功退款流水范围、来源差异与成功时间阻断说明
+    precondition: 可查看预览；成功时间与渠道覆盖未核实，不能执行退款日趋势
+    sources: [decisions, plan]
+  - id: trace_refund
+    label: 追溯退款与原支付
+    subjects: [refund, payment, order]
+    availability: planned
+    effect: none
+    input: 完整来源范围、退款流水身份
+    output: 实例路径、原支付与缺失关联证据
+    precondition: 需要实例数据接入、关系键验证及行级权限，当前未接入
+    sources: [plan, contract]
+  - id: knowledge_qa
+    label: 基于本体知识问答
+    subjects: [order, payment, refund, aftersale, shop, funder]
+    availability: planned
+    effect: none
+    input: 业务问题、可见本体与来源证据
+    output: 带来源引用的回答或缺证说明
+    precondition: GPT 尚未配置；检索、证据引用与权限验证待实现
+    sources: [plan]
+  - id: warehouse_development
+    label: 生成数仓开发草案
+    subjects: [order, payment, refund, aftersale]
+    availability: planned
+    effect: none
+    input: 业务需求、已确认本体关系与字段映射
+    output: 待审核的数据模型、SQL 与验证方案
+    precondition: 开发 Agent 适配尚未接入；草案不代表生产执行许可
+    sources: [plan]
+
+property_enums:
+  - {entity: ec_order, field: order_status, enum: order_status}
+  - {entity: ec_order, field: pay_status, enum: pay_status}
+  - {entity: ec_order, field: pay_type, enum: pay_type}
+order_roles:
+  - {id: 'role:demo_channel_root', label: 示例渠道 根订单, term: 示例渠道 Root Order, description: 用户在商城创建的根订单，发生在 示例渠道 履约拆分之前}
+  - {id: 'role:demo_channel_child', label: 示例渠道 子订单, term: 示例渠道 Child Order, description: 示例渠道 根据供应链拆分结果形成的履约子订单}
+  - {id: 'role:supply_root', label: 供应链根订单, term: Supply-Chain Root Order, description: 供应链系统为 示例渠道 提交创建的根订单}
+  - {id: 'role:supply_child', label: 供应链子订单, term: Supply-Chain Child Order, description: 供应链根订单按供应商、仓库或配送拆出的子订单}
+  - {id: 'role:supplier_root', label: 供应商根订单, term: Supplier Root Order, description: 供应链系统向最终供应商提交的根订单}
+  - {id: 'role:supplier_child', label: 供应商子订单, term: Supplier Child Order, description: 最终供应商在其根订单下产生的子订单}
+role_relations:
+  - {id: role_demo_channel_split, source: 'role:demo_channel_root', target: 'role:demo_channel_child', label: 按履约拆分, term: 示例渠道 Child Order}
+  - {id: role_supply_split, source: 'role:supply_root', target: 'role:supply_child', label: 按供应商或仓配拆分, term: Supply-Chain Child Order}
+  - {id: role_supplier_split, source: 'role:supplier_root', target: 'role:supplier_child', label: 供应商内部拆分, term: Supplier Child Order}

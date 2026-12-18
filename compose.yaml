@@ -1,0 +1,38 @@
+name: zhiheng-oss
+services:
+  zhiheng:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,mode=1777,size=256m
+    ports:
+      - target: 8627
+        published: "${ZHOSS_PORT:-8627}"
+        host_ip: "127.0.0.1"
+        protocol: tcp
+    volumes:
+      - workspace:/var/lib/zhiheng
+    stop_grace_period: 60s
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import json,sys,urllib.request as u;
+          r=json.load(u.urlopen('http://127.0.0.1:8627/health',timeout=3));
+          sys.exit(0 if r.get('service')=='knowledge-platform' and r.get('status')=='ok' else 1)
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 60s
+
+volumes:
+  workspace: {}

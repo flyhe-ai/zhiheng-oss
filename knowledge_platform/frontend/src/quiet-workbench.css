@@ -1,0 +1,60 @@
+/* The regular entry and the quiet deep link share this chat layout. */
+.chat-workspace {
+  width: min(100%, 700px);
+  --chat-warning-paper: var(--zh-subtle);
+  --chat-warning-border: var(--zh-control-border);
+  --chat-warning-ink: var(--zh-ink);
+}
+.chat-workspace.chat-empty { padding-top: clamp(48px, 12vh, 135px); }
+.chat-empty .chat-heading { margin-bottom: 30px; text-align: center; }
+.chat-empty .chat-heading p { margin-inline: auto; }
+.chat-empty .chat-mode-icon { display: none; }
+.chat-heading h1 {
+  font-size: clamp(26px, 2.5vw, 33px);
+  font-weight: 580;
+  line-height: 1.4;
+  letter-spacing: -.03em;
+}
+.chat-workspace .chat-composer { border-radius: 16px; box-shadow: none; }
+.chat-workspace .chat-composer:focus-within {
+  border-color: var(--zh-focus);
+  box-shadow: 0 0 0 2px var(--zh-brand-soft);
+}
+.chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin-top: 20px;
+}
+.chat-suggestions button {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3px;
+  min-height: 46px;
+  padding: 5px 2px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+}
+.chat-suggestions button:is(:hover, :active):not(:disabled) {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.chat-example-heading, .chat-example-text .anticon { color: var(--zh-muted); }
+.chat-example-heading { font-weight: 500; }
+.chat-suggestions button:disabled { color: var(--zh-disabled); opacity: 1; }
+.chat-suggestions button:disabled :is(.chat-example-heading, .anticon) { color: inherit; }
+.chat-user-message { background: var(--zh-subtle); }
+.chat-assistant-message { padding-inline: 4px; border-color: transparent; background: transparent; }
+.chat-workspace :where(button, summary, pre):focus-visible { outline-color: var(--zh-focus); }
+
+@media (max-width: 740px) {
+  .chat-workspace.chat-empty { padding-top: 38px; }
+  .chat-empty .chat-heading { margin-bottom: 24px; }
+  .chat-suggestions { justify-content: flex-start; gap: 4px 14px; }
+  .chat-suggestions button { min-height: 44px; }
+}

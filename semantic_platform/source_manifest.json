@@ -1,0 +1,22 @@
+[
+  {
+    "path": "examples/demo/funds.md",
+    "sha256": "86d65eaf2780f92c74e8ca1a2569d85274b53522ba69cdf0ee1b205a584ca275"
+  },
+  {
+    "path": "examples/demo/terms.md",
+    "sha256": "dae7a41cfa6ad4d20794668c01e98e5b387df8cc2714d16a3b8d5f9ccc57441e"
+  },
+  {
+    "path": "semantic_platform/model.yaml",
+    "sha256": "2a2dc1ebef352c7c6a563e7359b3b443841b758da84ec273ad1674f109b3d58d"
+  },
+  {
+    "path": "examples/demo/events.json",
+    "sha256": "c5e86a2db02cacb324742b76e12bc9fe400f25acc123073a06cdbe41323daac9"
+  },
+  {
+    "path": "examples/demo/daily.json",
+    "sha256": "df593065c0c5f9c519f9509d0c1b2dc34c98860adfbc15b212a15e3c3f1927b1"
+  }
+]

@@ -1,0 +1,206 @@
+metrics:
+  订单量:
+    description: 按归一订单号去重的订单数，排除拆单关闭 order_status = 51
+  有效订单量:
+    description: 有效订单去重数
+  现金支付订单量:
+    description: 发生现金成分支付的订单去重数
+  GMV:
+    expression: SUM(order_amt)
+    description: 订单金额汇总（不含运费）
+  有效订单金额:
+    description: 有效且排除 order_create_type=10 的订单金额汇总
+  有效订单毛利额:
+    description: 有效订单金额减成本金额，成本优先使用 cost_order_pop_amt，否则使用 cost_order_amt
+  有效订单毛利率:
+    description: 有效订单毛利额 / 有效订单金额；按支付时间统计时需过滤 pay_time 日期
+  退款订单量:
+    description: 退款关联订单去重数
+  活跃用户数:
+    description: 行为事件中有访问或操作的去重用户数
+  SKU有效销量:
+    description: 订单商品粒度上的有效订单商品件数
+  加购商品件数:
+    description: 有效购物车记录中的加购商品数量汇总
+  加购用户数:
+    description: 有效购物车记录中的去重用户数
+  商品浏览PV:
+    description: 有效商品浏览记录中的浏览次数汇总
+  浏览用户数:
+    description: 有效商品浏览记录中的去重用户数
+  妥投运单量:
+    description: 已妥投物流运单去重数
+  物流运单量:
+    description: 物流运单去重数
+  拒收运单量:
+    description: 拒收物流运单去重数
+  售后单量:
+    description: 订单粒度最新售后记录去重数
+  售后成功单量:
+    description: 处理状态为售后成功的售后订单去重数
+  售后退款金额:
+    description: 售后成功记录的实际退款金额汇总
+  评论数:
+    description: 有效商品评论去重数
+  平均评分:
+    description: 有效评论的平均商品评分
+  领券数:
+    description: 用户优惠券领取记录去重数
+  用券数:
+    description: 已使用用户优惠券去重数
+  广告归因订单量:
+    description: 广告自归因订单去重数
+  广告归因GMV:
+    description: 广告自归因订单商品成交金额汇总
+  广告归因注册用户数:
+    description: 广告自归因注册用户去重数
+  广告归因登录用户数:
+    description: 广告自归因登录用户去重数
+  登录用户数:
+    description: 已登录用户活跃明细中的去重登录用户数
+  登录事件数:
+    description: 已登录用户活跃明细中的登录事件记录数
+  外呼记录数:
+    description: 运营外呼记录去重数
+  外呼接通数:
+    description: 呼叫结果编码为成功的外呼记录去重数
+  短信发送数:
+    description: 运营短信记录去重数
+  短信发送成功数:
+    description: 发送状态为成功的短信记录去重数
+  搜索推荐事件数:
+    description: 搜索推荐点击曝光明细记录数
+  搜索推荐点击数:
+    description: 搜索推荐点击事件数
+  搜索推荐曝光数:
+    description: 搜索推荐曝光事件数
+  搜索推荐点击率:
+    description: 搜索推荐点击数除以搜索推荐曝光数
+  品类偏好用户数:
+    description: 用户品类偏好标签去重用户数
+  品牌偏好用户数:
+    description: 用户品牌偏好标签去重用户数
+  营销偏好用户数:
+    description: 用户营销偏好标签去重用户数
+  平均品类偏好分:
+    description: 用户品类偏好总分平均值
+  毛利标签用户数:
+    description: 用户品类毛利标签去重用户数
+  优惠券使用率:
+    description: 已使用优惠券数除以领券数
+  外呼接通率:
+    description: 外呼接通数除以外呼记录数
+  短信发送成功率:
+    description: 短信发送成功数除以短信发送数
+  注册用户数:
+    description: 用户行为交易汇总宽表中的注册用户去重数
+  MAX会员用户数:
+    description: 当前有效MAX会员用户去重数
+  新开通MAX会员用户数:
+    description: 统计日当天新开通会员用户去重数
+  用户汇总活跃用户数:
+    description: 用户汇总宽表中当天活跃用户去重数
+  当天浏览SKU次数:
+    description: 用户汇总宽表中当天浏览SKU次数汇总
+  近30天活跃频次:
+    description: 用户近30天活跃频次汇总
+  近180天支付金额:
+    description: 用户近180天累计支付金额汇总
+  近180天客单价:
+    description: 用户近180天客单价均值
+  终端到站访问量:
+    description: 用户终端漏斗中的到站访问PV
+  终端支付成功订单量:
+    description: 用户终端漏斗中的支付成功订单量
+  终端支付成功GMV:
+    description: 用户终端漏斗中的支付成功GMV
+  终端有效订单量:
+    description: 用户终端漏斗中的有效订单量
+  订单行为归因SKU数:
+    description: 订单行为归因明细中的订单SKU去重数
+  搜索归因订单SKU数:
+    description: 行为入口为搜索的订单SKU去重数
+  推荐归因订单SKU数:
+    description: 行为入口为推荐的订单SKU去重数
+  顺手买订单SKU数:
+    description: 顺手买订单SKU去重数
+  广告漏斗安装用户数:
+    description: 广告漏斗转化汇总中的安装用户数
+  广告漏斗注册用户数:
+    description: 广告漏斗转化汇总中的注册用户数
+  广告漏斗支付用户数:
+    description: 广告漏斗转化汇总中的支付用户数
+  广告漏斗支付金额:
+    description: 广告漏斗转化汇总中的支付金额
+  广告漏斗T30支付金额:
+    description: 广告漏斗转化汇总中的T30支付金额
+  广告投放消耗金额:
+    description: 广告投放小时明细中的消耗金额，单位：元
+  广告投放曝光数:
+    description: 广告投放小时明细中的曝光次数
+  广告投放点击数:
+    description: 广告投放小时明细中的点击次数
+  广告投放下载数:
+    description: 广告投放小时明细中的下载次数
+  广告归因安装设备数:
+    description: 热云广告归因明细中 install 事件的去重设备数
+  广告归因事件数:
+    description: 热云广告归因明细中的事件记录数
+  广告瀑布流支付用户数:
+    description: 广告瀑布流转化汇总中的支付用户数
+  广告瀑布流支付金额:
+    description: 广告瀑布流转化汇总中的支付金额，单位：元
+  广告瀑布流现金支付金额:
+    description: 广告瀑布流转化汇总中的现金支付金额，单位：元
+  商品用户汇总GMV:
+    description: 商品用户行为汇总表中的整体GMV，单位：元
+  商品用户汇总浏览PV:
+    description: 商品用户行为汇总表中的总商详浏览PV
+  商品用户汇总有效订单数:
+    description: 商品用户行为汇总表中的总有效订单数
+  客服工单数:
+    description: 客服工单去重数
+  关闭工单数:
+    description: 已关闭客服工单去重数
+enums:
+  order_status:
+    11: 待付款
+    12: 待发货
+    13: 待收货
+    14: 发货中
+    21: 订单完成
+    31: 订单已付款主动取消
+    32: 订单已付款自动取消
+    33: 订单拒收取消
+    36: 订单已付款充值失败取消
+    41: 已付款主动取消退款完成订单关闭
+    42: 已付款自动取消退款完成订单关闭
+    43: 订单未支付主动取消订单关闭
+    44: 订单超时未支付订单关闭
+    45: 订单拒收退款订单关闭
+    46: 订单已付款充值失败已退款订单关闭
+    51: 订单拆单关闭
+  pay_status:
+    1: 未支付
+    2: 支付中
+    3: 支付成功
+    4: 支付失败
+    5: 待退款
+    6: 退款中
+    7: 已退款
+  pay_type:
+    1: 微信支付
+    2: 信用支付
+    3: 支付宝支付
+    4: 组合支付(信用和微信)
+    5: 组合支付(信用和支付宝)
+    6: 现金券支付
+    7: 百度支付
+    8: 渤银E贷信用付
+    10: 大额支付
+    13: 蒙商支付
+    16: 信用卡支付
+    17: 银行卡支付
+    18: 组合支付(银行卡和微信)
+    19: 组合支付(银行卡和支付宝)
+    20: 花呗分期支付

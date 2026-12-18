@@ -1,0 +1,71 @@
+version: 1
+name: demo_funds
+label: 演示资金流水
+scope: historical_replay
+review_status: 合成样本，仅供本机验证
+snapshot: '2026-10-13'
+timezone: Asia/Shanghai
+grain: 每个快照、调用方、资金方向、资金事件一条记录
+source: examples/demo/events.json
+baseline: examples/demo/daily.json
+business_evidence: examples/demo/funds.md
+limitations:
+- 虚构交易，仅供演示。
+- 资金净额不代表商品成交金额或会计收入。
+dimensions:
+  fund_date:
+    label: 资金日期
+    source_field: 资金成功时间
+    transform: Asia/Shanghai自然日
+  client:
+    label: 调用方
+    source_field: 调用方ID
+  platform:
+    label: 平台
+    source_field: 平台ID + 平台名称
+    transform: ID和名称共同分组
+  shop:
+    label: 店铺
+    source_field: 调用方ID + 平台ID + 店铺ID + 店铺名称
+    transform: 完整业务范围和名称共同分组
+  funder:
+    label: 资方
+    source_field: 资方ID + 资方名称
+    transform: ID和名称共同分组
+metrics:
+  paid_count:
+    label: 支付笔数
+    unit: 笔
+    op: filtered_count
+    direction: 支付成功
+    definition: 历史资金清单中支付成功事件的笔数；先检查事件和流水冲突。
+    source_field: 资金方向、资金事件ID
+  refund_count:
+    label: 退款笔数
+    unit: 笔
+    op: filtered_count
+    direction: 退款成功
+    definition: 历史资金清单中退款成功事件的笔数，不以售后状态代替。
+    source_field: 资金方向、资金事件ID
+  paid_amount:
+    label: 用户支付金额
+    unit: 元
+    op: filtered_sum
+    direction: 支付成功
+    definition: 按支付成功时间汇总用户实付金额；不重复叠加VCC金额。
+    source_field: 用户资金金额
+  refund_amount:
+    label: 用户退款金额
+    unit: 元
+    op: filtered_sum
+    direction: 退款成功
+    definition: 按退款成功时间汇总用户实际退款金额；不含平台优惠逆向冲减。
+    source_field: 用户资金金额
+  net_amount:
+    label: 上报资金净额
+    unit: 元
+    op: difference
+    left: paid_amount
+    right: refund_amount
+    definition: 同一资金日期范围内的成功支付金额减成功退款金额，不是会计收入。
+    source_field: 用户支付金额 - 用户退款金额

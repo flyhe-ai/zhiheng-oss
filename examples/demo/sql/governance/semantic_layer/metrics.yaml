@@ -1,0 +1,15 @@
+metrics:
+  - id: ec_gmv
+    label: 电商GMV
+    description: 合成示例，按支付成功的商品行金额汇总，排除订单类型 10。仅供对照审核。
+    formula_candidate: SUM(order_amt)
+    time_attribute: pay_time
+    filters:
+      - order_create_type <> 10
+      - pay_status = 3
+    unit: 元
+    review: pending
+    evidence:
+      - path: gmv_lines.sql
+        locator: dwd_ec.dwd_trade_df_order_sku_detail
+        sha256: 07d716fc8f8e19ba93d2bfe21d7423abf0c55a853f264bcb64170a30b2ae0e88

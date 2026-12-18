@@ -1,0 +1,1892 @@
+version: 2
+description: Shared entities for the data warehouse semantic layer v2.0.
+entities:
+- name: ec_user
+  label: 电商用户
+  aliases:
+  - 电商用户基础信息
+  - 用户基础信息维表
+  - 用户维表
+  warehouse: ec
+  data_domain: user
+  primary_key: user_id
+  grain: one_row_per_ec_user_snapshot
+  physical_preferred:
+    table: dim_ec.dim_df_user_base_info
+    layer: dim
+    partition_col: dt
+  keys:
+    user_id: user_id
+    uuid: uuid
+    finance_user_id: finance_user_id
+    tenant_id: tenant_id
+  attributes:
+  - name: phone_no
+    label: 手机号
+    field: phone_no
+  - name: registered_from
+    label: 注册渠道
+    field: registered_from
+  - name: register_time
+    label: 注册时间
+    field: register_time
+  - name: app_channel
+    label: APP安装渠道
+    field: app_channel
+  - name: is_deregister
+    label: 是否注销
+    field: is_deregister
+  - name: tenant_name
+    label: 租户名称
+    field: tenant_name
+  - name: risk_type
+    label: 授信类型
+    field: risk_type
+  - name: quota_status
+    label: 额度状态
+    field: quota_status
+  - name: customer_type
+    label: 客户类型
+    field: customer_type
+  - name: dz_score
+    label: 贷中分
+    field: dz_score
+  - name: apply_time
+    label: 最近一次授信成功时间
+    field: apply_time
+  - name: finance_user_uuid
+    label: 关联金融用户UUID
+    field: finance_user_uuid
+  review_level: data
+- name: fin_user
+  label: 金融用户
+  aliases:
+  - 金融用户基础信息
+  - 金融用户维表
+  warehouse: fin
+  data_domain: user
+  primary_key: user_id
+  grain: one_row_per_fin_user_snapshot
+  physical_preferred:
+    table: dim.dim_user_df_base_info
+    layer: dim
+    partition_col: dt
+  keys:
+    user_id: user_id
+    uuid: uuid
+  review_level: data
+- name: ec_order
+  label: 电商订单
+  aliases:
+  - 订单明细表
+  - 订单事实明细
+  - 交易订单明细
+  warehouse: ec
+  data_domain: trade
+  primary_key: new_order_no
+  grain: one_row_per_order
+  physical_preferred:
+    table: dwd_ec.dwd_trade_df_order_detail
+    layer: dwd
+    partition_col: dt
+  keys:
+    new_order_no: new_order_no
+    order_no: order_no
+    user_id: user_id
+    uuid: uuid
+    tenant_id: tenant_id
+  attributes:
+  - name: order_time
+    label: 下单时间
+    field: order_time
+  - name: order_amt
+    label: 订单金额
+    field: order_amt
+  - name: order_status
+    label: 订单状态
+    field: order_status
+  - name: order_status_name
+    label: 订单状态名称
+    field: order_status_name
+  - name: order_create_type
+    label: 订单创建类型
+    field: order_create_type
+  - name: pay_time
+    label: 支付时间
+    field: pay_time
+  - name: pay_type
+    label: 支付方式
+    field: pay_type
+  - name: pay_status
+    label: 支付状态
+    field: pay_status
+  - name: cash_pay_amt
+    label: 现金支付金额
+    field: cash_pay_amt
+  - name: is_cash_pay
+    label: 是否现金支付订单
+    field: is_cash_pay
+  - name: merchant_type
+    label: 商家类型
+    field: merchant_type
+  - name: merchant_name
+    label: 商家名称
+    field: merchant_name
+  - name: merchant_shop_name
+    label: 商家店铺名称
+    field: merchant_shop_name
+  - name: delivery_time
+    label: 发货时间
+    field: delivery_time
+  - name: order_complete_time
+    label: 订单完成时间
+    field: order_complete_time
+  review_level: data
+- name: ec_order_sku
+  label: 电商订单商品
+  aliases:
+  - 订单商品明细
+  - 订单SKU明细
+  - 商品订单明细
+  warehouse: ec
+  data_domain: trade
+  primary_key: order_sku_no
+  grain: one_row_per_order_sku
+  physical_preferred:
+    table: dwd_ec.dwd_trade_df_order_sku_detail
+    layer: dwd
+    partition_col: dt
+  keys:
+    order_sku_no: order_sku_no
+    order_no: order_no
+    new_order_no: new_order_no
+    sku_no: sku_no
+    user_id: user_id
+    uuid: uuid
+    tenant_id: tenant_id
+  attributes:
+  - name: sku_name
+    label: SKU名称
+    field: sku_name
+  - name: sku_num
+    label: 下单商品件数
+    field: sku_num
+  - name: sku_source_name
+    label: 商品来源名称
+    field: sku_source_name
+  - name: terminal
+    label: 下单终端
+    field: terminal
+  - name: order_time
+    label: 下单时间
+    field: order_time
+  - name: order_amt
+    label: 订单商品成交金额
+    field: order_amt
+  - name: order_status
+    label: 订单状态
+    field: order_status
+  - name: pay_amt
+    label: 实付金额
+    field: pay_amt
+  - name: pay_time
+    label: 支付时间
+    field: pay_time
+  - name: pay_type
+    label: 支付方式
+    field: pay_type
+  - name: shipment_type
+    label: 配送方式
+    field: shipment_type
+  - name: delivery_no
+    label: 运单号
+    field: delivery_no
+  - name: express_company_name
+    label: 快递公司名称
+    field: express_company_name
+  - name: supplier_name
+    label: 供应商名称
+    field: supplier_name
+  - name: merchant_name
+    label: 商家名称
+    field: merchant_name
+  - name: receiver_city_name
+    label: 收货城市名称
+    field: receiver_city_name
+  - name: brand_name
+    label: 品牌名称
+    field: brand_name
+  review_level: data
+- name: ec_sku
+  label: 电商 SKU
+  aliases:
+  - SKU基础信息
+  - 商品基础信息
+  - 商品档案
+  warehouse: ec
+  data_domain: sku
+  primary_key: sku_no + tenant_id
+  grain: one_row_per_sku_tenant_snapshot
+  physical_preferred:
+    table: dwd_ec.dwd_sku_df_sku_info
+    layer: dwd
+    partition_col: dt
+  keys:
+    sku_no: sku_no
+    spu_no: spu_no
+    tenant_id: tenant_id
+    merchant_id: merchant_id
+    supplier_id: supplier_id
+  attributes:
+  - name: sku_name
+    label: SKU名称
+    field: sku_name
+  - name: spu_name
+    label: SPU名称
+    field: spu_name
+  - name: first_category_name
+    label: 一级类目名称
+    field: first_category_name
+  - name: second_category_name
+    label: 二级类目名称
+    field: second_category_name
+  - name: third_category_name
+    label: 三级类目名称
+    field: third_category_name
+  - name: brand_name
+    label: 品牌名称
+    field: brand_name
+  - name: sku_source_name
+    label: 商品来源名称
+    field: sku_source_name
+  - name: product_type_name
+    label: 商品类型名称
+    field: product_type_name
+  - name: sku_status_name
+    label: 商品状态名称
+    field: sku_status_name
+  - name: sku_stock
+    label: 商品库存数量
+    field: sku_stock
+  - name: supplier_name
+    label: 供应商名称
+    field: supplier_name
+  - name: merchant_name
+    label: 商家名称
+    field: merchant_name
+  - name: merchant_type_name
+    label: 商家类型名称
+    field: merchant_type_name
+  - name: sale_price
+    label: 商品销售价
+    field: sale_price
+  review_level: data
+- name: ec_supplier_merchant_mapping
+  label: 电商供应商商家映射
+  aliases:
+  - 供应商商家关系
+  - 商家供应商映射
+  - 供应商商家映射表
+  warehouse: ec
+  data_domain: sku
+  primary_key: supplier_id + merchant_id
+  grain: one_row_per_supplier_merchant_mapping
+  physical_preferred:
+    table: dim_ec.dim_supplier_merchant_mapping
+    layer: dim
+    partition_col: data_dt
+  keys:
+    supplier_id: supplier_id
+    merchant_id: merchant_id
+    merchant_code: merchant_code
+    supplier_code: supplier_code
+  attributes:
+  - name: supplier_name
+    label: 供应商名称
+    field: supplier_name
+  - name: display_name
+    label: 平台展示名称
+    field: display_name
+  - name: supplier_type_id
+    label: 供应商类型ID
+    field: supplier_type_id
+  - name: supplier_type_name
+    label: 供应商类型名称
+    field: supplier_type_name
+  - name: supply_product_type
+    label: 供应商品类型
+    field: supply_product_type
+  - name: main_category_id
+    label: 主营类目ID
+    field: main_category_id
+  - name: account_open_status
+    label: 账号开通状态
+    field: account_open_status
+  - name: supplier_status
+    label: 供应商状态
+    field: supplier_status
+  - name: merchant_name
+    label: 商家名称
+    field: merchant_name
+  - name: merchant_type
+    label: 商家类型
+    field: merchant_type
+  - name: shop_name
+    label: 商家店铺名称
+    field: shop_name
+  - name: merchant_status
+    label: 商家状态
+    field: merchant_status
+  review_level: data
+- name: ec_refund
+  label: 电商退款流水
+  aliases:
+  - 退款流水明细
+  - 退款明细
+  - 退款记录
+  warehouse: ec
+  data_domain: trade
+  primary_key: id
+  grain: one_row_per_refund_flow
+  physical_preferred:
+    table: dwd_ec.dwd_trade_df_refund_flow_record
+    layer: dwd
+    partition_col: dt
+  keys:
+    id: id
+    order_no: order_no
+    refund_order_no: refund_order_no
+    user_id: user_id
+    uuid: uuid
+    tenant_id: tenant_id
+  attributes:
+  - name: flow_no
+    label: 退款请求流水号
+    field: flow_no
+  - name: refund_type
+    label: 退款类型
+    field: refund_type
+  - name: refund_amt
+    label: 退款金额
+    field: refund_amt
+  - name: refund_time
+    label: 退款申请时间
+    field: refund_time
+  - name: refund_status
+    label: 退款状态
+    field: refund_status
+  - name: notify_type
+    label: 是否通知
+    field: notify_type
+  - name: notify_result
+    label: 退款通知结果
+    field: notify_result
+  - name: notify_time
+    label: 退款通知时间
+    field: notify_time
+  - name: enable
+    label: 是否有效
+    field: enable
+  - name: created_time
+    label: 退款流水创建时间
+    field: created_time
+  review_level: data
+- name: ec_after_sales
+  label: 电商售后单
+  aliases:
+  - 售后明细
+  - 售后服务单
+  - 售后记录
+  warehouse: ec
+  data_domain: as
+  primary_key: order_no
+  grain: latest_after_sales_record_per_order
+  physical_preferred:
+    table: dwd_ec.dwd_as_df_order_after_sales_detail
+    layer: dwd
+    partition_col: dt
+  keys:
+    order_no: order_no
+    service_no: service_no
+    user_id: user_id
+  attributes:
+  - name: source_type
+    label: 系统来源
+    field: source_type
+  - name: service_type
+    label: 售后发货阶段
+    field: service_type
+  - name: channel_service_no
+    label: 渠道售后服务单号
+    field: channel_service_no
+  - name: after_service_type
+    label: 申请售后类型
+    field: after_service_type
+  - name: refund_amount
+    label: 申请退款金额
+    field: refund_amount
+  - name: apply_reason_name
+    label: 售后申请原因
+    field: apply_reason_name
+  - name: deal_status
+    label: 售后处理状态
+    field: deal_status
+  - name: deal_status_name
+    label: 售后处理状态名称
+    field: deal_status_name
+  - name: refuse_reason_name
+    label: 拒绝原因
+    field: refuse_reason_name
+  - name: real_refund_amount
+    label: 实际退款金额
+    field: real_refund_amount
+  - name: approval_time
+    label: 售后审核完成时间
+    field: approval_time
+  - name: after_service_time
+    label: 发起售后时间
+    field: after_service_time
+  review_level: data
+- name: ec_behavior_event
+  label: 电商行为事件
+  aliases:
+  - 行为埋点明细
+  - 埋点事件
+  - 用户行为事件
+  warehouse: ec
+  data_domain: bhv
+  primary_key: uuid + device_id + event + log_timestamp + dt
+  grain: one_row_per_tracking_event
+  physical_preferred:
+    table: dwd_ec.dwd_bhv_di_data_tracking_events
+    layer: dwd
+    partition_col: dt
+  keys:
+    uuid: uuid
+    device_id: device_id
+    event: event
+    log_timestamp: log_timestamp
+    session_id: session_id
+    tenant_id: tenant_id
+  attributes:
+  - name: channel_name
+    label: 事件来源渠道名称
+    field: channel_name
+  - name: terminal
+    label: 终端类型
+    field: terminal
+  - name: app_name
+    label: 应用名称
+    field: app_name
+  - name: app_version
+    label: 应用版本
+    field: app_version
+  - name: brand
+    label: 设备品牌
+    field: brand
+  - name: browser
+    label: 浏览器
+    field: browser
+  - name: title
+    label: 页面标题
+    field: title
+  - name: screen_name
+    label: 页面名称
+    field: screen_name
+  - name: os
+    label: 操作系统
+    field: os
+  - name: model
+    label: 设备型号
+    field: model
+  - name: is_first_time
+    label: 是否首次触发事件
+    field: is_first_time
+  - name: is_first_day
+    label: 是否首日访问
+    field: is_first_day
+  - name: province
+    label: 事件发生省份
+    field: province
+  - name: city
+    label: 事件发生城市
+    field: city
+  - name: log_time
+    label: 事件触发时间
+    field: log_time
+  - name: channel_type
+    label: 行为入口分类
+    field: channel_type
+  - name: event_type
+    label: 事件类型
+    field: event_type
+  review_level: data
+- name: ec_login_event
+  label: 电商登录行为日明细
+  aliases:
+  - 登录明细
+  - 登录日志日表
+  - 用户登录日明细
+  warehouse: ec
+  data_domain: bhv
+  primary_key: uuid + event + log_time + dt
+  grain: one_row_per_login_event_day
+  physical_preferred:
+    table: dwd_ec.dwd_bhv_di_uuid_login_data
+    layer: dwd
+    partition_col: dt
+  keys:
+    user_id: user_id
+    uuid: uuid
+    device_id: device_id
+    event: event
+    log_time: log_time
+    tenant_id: tenant_id
+  attributes:
+  - name: channel_name
+    label: 登录来源渠道名称
+    field: channel_name
+  - name: terminal
+    label: 登录终端类型
+    field: terminal
+  - name: app_name
+    label: 登录应用名称
+    field: app_name
+  - name: app_version
+    label: 登录应用版本
+    field: app_version
+  - name: brand
+    label: 登录设备品牌
+    field: brand
+  - name: browser
+    label: 登录浏览器
+    field: browser
+  - name: title
+    label: 登录事件页面标题
+    field: title
+  - name: os
+    label: 登录设备操作系统
+    field: os
+  - name: model
+    label: 登录设备型号
+    field: model
+  - name: province
+    label: 登录事件发生省份
+    field: province
+  - name: city
+    label: 登录事件发生城市
+    field: city
+  - name: log_date
+    label: 活跃日期
+    field: log_date
+  - name: log_hour
+    label: 活跃小时
+    field: log_hour
+  review_level: data
+- name: ec_login_event_hourly
+  label: 电商登录行为小时明细
+  aliases:
+  - 登录小时明细
+  - 小时登录日志
+  - 用户登录小时明细
+  warehouse: ec
+  data_domain: bhv
+  primary_key: uuid + event + log_time + dt
+  grain: one_row_per_login_event_hour
+  physical_preferred:
+    table: dwd_ec.dwd_bhv_hi_uuid_login_data
+    layer: dwd
+    partition_col: dt
+  keys:
+    user_id: user_id
+    uuid: uuid
+    device_id: device_id
+    event: event
+    log_time: log_time
+  attributes:
+  - name: channel_name
+    label: 登录来源渠道名称
+    field: channel_name
+  - name: terminal
+    label: 登录终端类型
+    field: terminal
+  - name: app_name
+    label: 登录应用名称
+    field: app_name
+  - name: app_version
+    label: 登录应用版本
+    field: app_version
+  - name: brand
+    label: 登录设备品牌
+    field: brand
+  - name: browser
+    label: 登录浏览器
+    field: browser
+  - name: title
+    label: 登录事件页面标题
+    field: title
+  - name: os
+    label: 登录设备操作系统
+    field: os
+  - name: model
+    label: 登录设备型号
+    field: model
+  - name: province
+    label: 登录事件发生省份
+    field: province
+  - name: city
+    label: 登录事件发生城市
+    field: city
+  - name: log_date
+    label: 活跃日期
+    field: log_date
+  - name: log_hour
+    label: 活跃小时
+    field: log_hour
+  review_level: data
+- name: ec_ad_delivery_hourly
+  label: 广告投放消耗小时明细
+  aliases:
+  - 广告投放小时明细
+  - 广告投放小时数据
+  - 投放消耗明细
+  - 广告消耗小时明细
+  warehouse: ec
+  data_domain: ad
+  primary_key: channel_name + report_date + report_hour + one_media_id + two_media_id + three_media_id + dt
+  grain: one_row_per_ad_media_hour
+  physical_preferred:
+    table: dwd_ec.dwd_ad_hi_delivery_data
+    layer: dwd
+    partition_col: dt
+  keys:
+    channel_name: channel_name
+    report_date: report_date
+    report_hour: report_hour
+    one_media_id: one_media_id
+    two_media_id: two_media_id
+    three_media_id: three_media_id
+  attributes:
+  - name: one_media_name
+    label: 一级渠道名称
+    field: one_media_name
+  - name: two_media_name
+    label: 二级渠道名称
+    field: two_media_name
+  - name: three_media_name
+    label: 三级渠道名称
+    field: three_media_name
+  - name: cost
+    label: 广告消耗金额
+    field: cost
+  - name: impressions
+    label: 广告曝光次数
+    field: impressions
+  - name: click_num
+    label: 广告点击次数
+    field: click_num
+  - name: download_num
+    label: 广告下载次数
+    field: download_num
+  review_level: data
+- name: ec_ad_tracking_attribution
+  label: 热云广告归因日明细
+  aliases:
+  - 热云归因明细
+  - 广告归因日明细
+  - 广告追踪归因明细
+  warehouse: ec
+  data_domain: ad
+  primary_key: channel_name + device_id + event_name + attribution_time + dt
+  grain: one_row_per_ad_tracking_event_day
+  physical_preferred:
+    table: dwd_ec.dwd_ad_di_tracking_io_data
+    layer: dwd
+    partition_col: dt
+  keys:
+    channel_name: channel_name
+    device_id: device_id
+    uuid: uuid
+    user_id: user_id
+    event_name: event_name
+    attribution_time: attribution_time
+  attributes:
+  - name: agent_name
+    label: 代理商名称
+    field: agent_name
+  - name: turl_campaign_name
+    label: 追踪链接活动名称
+    field: turl_campaign_name
+  - name: app_platform
+    label: 归因应用平台
+    field: app_platform
+  - name: adplan_name
+    label: 广告计划名称
+    field: adplan_name
+  - name: adgroup_name
+    label: 广告组名称
+    field: adgroup_name
+  - name: adcreative_name
+    label: 广告创意名称
+    field: adcreative_name
+  - name: two_media_name
+    label: 二级媒体名称
+    field: two_media_name
+  - name: three_media_name
+    label: 三级媒体名称
+    field: three_media_name
+  - name: created_time
+    label: 广告归因记录创建时间
+    field: created_time
+  - name: source_type
+    label: 广告归因来源类型
+    field: source_type
+  review_level: data
+- name: ec_ad_tracking_attribution_hourly
+  label: 热云广告归因小时明细
+  aliases:
+  - 热云归因小时明细
+  - 广告归因小时明细
+  - 广告追踪归因小时明细
+  warehouse: ec
+  data_domain: ad
+  primary_key: channel_name + device_id + event_name + attribution_time + dt
+  grain: one_row_per_ad_tracking_event_hour
+  physical_preferred:
+    table: dwd_ec.dwd_ad_hi_tracking_io_data
+    layer: dwd
+    partition_col: dt
+  keys:
+    channel_name: channel_name
+    device_id: device_id
+    uuid: uuid
+    user_id: user_id
+    event_name: event_name
+    attribution_time: attribution_time
+  attributes:
+  - name: agent_name
+    label: 代理商名称
+    field: agent_name
+  - name: turl_campaign_name
+    label: 追踪链接活动名称
+    field: turl_campaign_name
+  - name: app_platform
+    label: 归因应用平台
+    field: app_platform
+  - name: adplan_name
+    label: 广告计划名称
+    field: adplan_name
+  - name: adgroup_name
+    label: 广告组名称
+    field: adgroup_name
+  - name: adcreative_name
+    label: 广告创意名称
+    field: adcreative_name
+  - name: two_media_name
+    label: 二级渠道名称
+    field: two_media_name
+  - name: three_media_name
+    label: 三级渠道名称
+    field: three_media_name
+  - name: created_time
+    label: 热云监测记录上报时间
+    field: created_time
+  - name: source_type
+    label: 广告归因来源类型
+    field: source_type
+  review_level: data
+- name: ec_ad_waterfall_transform
+  label: 广告瀑布流转化汇总
+  aliases:
+  - 广告瀑布流汇总
+  - 瀑布流转化汇总
+  - 广告转化汇总
+  warehouse: ec
+  data_domain: ad
+  primary_key: report_date + channel_name + one_media_id + two_media_id + three_media_id + dt
+  grain: one_row_per_ad_channel_media_day
+  physical_preferred:
+    table: dws_ec.dws_ad_df_ad_transform_data
+    layer: dws
+    partition_col: dt
+  keys:
+    report_date: report_date
+    channel_name: channel_name
+    one_media_id: one_media_id
+    two_media_id: two_media_id
+    three_media_id: three_media_id
+  attributes:
+  - name: two_media_name
+    label: 二级渠道名称
+    field: two_media_name
+  - name: three_media_name
+    label: 三级渠道名称
+    field: three_media_name
+  - name: install_cnt
+    label: 安装用户数
+    field: install_cnt
+  - name: register_user_cnt
+    label: 注册用户数
+    field: register_user_cnt
+  - name: login_user_cnt
+    label: 登录用户数
+    field: login_user_cnt
+  - name: pay_user_cnt
+    label: 支付用户数
+    field: pay_user_cnt
+  - name: pay_amt
+    label: 总支付金额
+    field: pay_amt
+  - name: cash_payment_user_cnt
+    label: 现金支付用户数
+    field: cash_payment_user_cnt
+  - name: cash_payment_amt
+    label: 现金支付金额
+    field: cash_payment_amt
+  - name: repurchase_pay_amt
+    label: 复购支付金额
+    field: repurchase_pay_amt
+  review_level: data
+- name: ec_sku_user_summary
+  label: 商品用户行为汇总
+  aliases:
+  - 商品用户汇总宽表
+  - SKU用户行为汇总
+  - 商品用户明细汇总
+  warehouse: ec
+  data_domain: sku
+  primary_key: stat_date + sku_no + user_id + dt
+  grain: one_row_per_sku_user_day
+  physical_preferred:
+    table: dws_ec.dws_sku_di_sku_user_summary_info
+    layer: dws
+    partition_col: dt
+  keys:
+    stat_date: stat_date
+    sku_no: sku_no
+    user_id: user_id
+    tenant_id: tenant_id
+  attributes:
+  - name: sku_name
+    label: SKU名称
+    field: sku_name
+  - name: spu_name
+    label: SPU名称
+    field: spu_name
+  - name: first_category_name
+    label: 一级类目名称
+    field: first_category_name
+  - name: second_category_name
+    label: 二级类目名称
+    field: second_category_name
+  - name: third_category_name
+    label: 三级类目名称
+    field: third_category_name
+  - name: brand_name
+    label: 品牌名称
+    field: brand_name
+  - name: sku_source_name
+    label: 商品来源名称
+    field: sku_source_name
+  - name: product_type_name
+    label: 商品类型名称
+    field: product_type_name
+  - name: sku_status_name
+    label: 商品状态名称
+    field: sku_status_name
+  - name: merchant_name
+    label: 商家名称
+    field: merchant_name
+  - name: merchant_type_name
+    label: 商家类型名称
+    field: merchant_type_name
+  - name: sale_days
+    label: 在售天数
+    field: sale_days
+  - name: cost_price
+    label: 商品成本价
+    field: cost_price
+  - name: sale_price
+    label: 商品销售价
+    field: sale_price
+  - name: total_browse_pv
+    label: 总商详浏览PV
+    field: total_browse_pv
+  - name: total_gmv
+    label: 整体GMV
+    field: total_gmv
+  - name: cash_gmv
+    label: 现金GMV
+    field: cash_gmv
+  - name: total_valid_order_cnt
+    label: 总有效订单数
+    field: total_valid_order_cnt
+  review_level: data
+- name: ec_cart
+  label: 电商购物车加购
+  aliases:
+  - 加购明细
+  - 购物车明细
+  - 用户加购明细
+  warehouse: ec
+  data_domain: sku
+  primary_key: user_id + sku_no + join_cart_time
+  grain: one_row_per_user_sku_cart_time
+  physical_preferred:
+    table: dwd_ec.dwd_sku_df_user_shop_cart
+    layer: dwd
+    partition_col: dt
+  keys:
+    user_id: user_id
+    uuid: uuid
+    sku_no: sku_no
+    tenant_id: tenant_id
+    join_cart_time: join_cart_time
+  attributes:
+  - name: sku_num
+    label: 加购商品数量
+    field: sku_num
+  - name: sku_source
+    label: 商品来源
+    field: sku_source
+  - name: selected
+    label: 是否选中
+    field: selected
+  - name: enable
+    label: 是否有效
+    field: enable
+  - name: add_cart_price
+    label: 加购时商品价格
+    field: add_cart_price
+  - name: price_activity_template_detail_id
+    label: 价格促销活动明细ID
+    field: price_activity_template_detail_id
+  - name: price_activity_template_id
+    label: 价格促销活动模板ID
+    field: price_activity_template_id
+  - name: created_time
+    label: 加购记录创建时间
+    field: created_time
+  review_level: data
+- name: ec_sku_browse
+  label: 电商商品浏览
+  aliases:
+  - 商品浏览明细
+  - 浏览明细
+  - 用户浏览商品明细
+  warehouse: ec
+  data_domain: sku
+  primary_key: sku_no + user_id + browse_time
+  grain: one_row_per_user_sku_browse_time
+  physical_preferred:
+    table: dwd_ec.dwd_sku_df_user_browse_info
+    layer: dwd
+    partition_col: dt
+  keys:
+    sku_no: sku_no
+    user_id: user_id
+    tenant_id: tenant_id
+    browse_time: browse_time
+  attributes:
+  - name: browse_date
+    label: 商品浏览日期
+    field: browse_date
+  - name: terminal
+    label: 浏览终端
+    field: terminal
+  - name: terminal_name
+    label: 浏览终端名称
+    field: terminal_name
+  - name: enable
+    label: 浏览记录是否有效
+    field: enable
+  - name: pv
+    label: 商品浏览次数
+    field: pv
+  review_level: data
+- name: ec_shipping
+  label: 电商订单物流
+  aliases:
+  - 运单明细
+  - 物流明细
+  - 订单运单明细
+  warehouse: ec
+  data_domain: logi
+  primary_key: order_no + skus + delivery_no
+  grain: one_row_per_order_skus_delivery_no
+  physical_preferred:
+    table: dwd_ec.dwd_logi_df_order_shipping_detail
+    layer: dwd
+    partition_col: dt
+  keys:
+    order_no: order_no
+    delivery_no: delivery_no
+    service_no: service_no
+  attributes:
+  - name: express_company_name
+    label: 快递公司名称
+    field: express_company_name
+  - name: delivery_status
+    label: 运单状态
+    field: delivery_status
+  - name: shipment_type
+    label: 配送方式
+    field: shipment_type
+  - name: trace_status
+    label: 物流轨迹状态
+    field: trace_status
+  - name: grab_time
+    label: 物流揽收时间
+    field: grab_time
+  - name: delivery_time
+    label: 物流配送时间
+    field: delivery_time
+  - name: shipped_time
+    label: 物流妥投时间
+    field: shipped_time
+  - name: rejection_time
+    label: 物流拒收时间
+    field: rejection_time
+  - name: biz_type
+    label: 包裹业务类型
+    field: biz_type
+  review_level: data
+- name: ec_comment
+  label: 电商商品评论
+  aliases:
+  - 评论明细
+  - 商品评价明细
+  - 订单评论明细
+  warehouse: ec
+  data_domain: as
+  primary_key: comment_id
+  grain: one_row_per_comment
+  physical_preferred:
+    table: dwd_ec.dwd_as_df_order_comment_info
+    layer: dwd
+    partition_col: dt
+  keys:
+    comment_id: comment_id
+    order_no: order_no
+    order_sku_id: order_sku_id
+    sku_no: sku_no
+    user_id: user_id
+    uuid: uuid
+    tenant_id: tenant_id
+  attributes:
+  - name: sku_name
+    label: SKU名称
+    field: sku_name
+  - name: spu_no
+    label: SPU编码
+    field: spu_no
+  - name: score
+    label: 商品评分分值
+    field: score
+  - name: content
+    label: 商品评论内容
+    field: content
+  - name: has_resource
+    label: 是否有资源
+    field: has_resource
+  - name: status
+    label: 评论审核状态
+    field: status
+  - name: auditor
+    label: 评论审核人
+    field: auditor
+  - name: audit_time
+    label: 评论审核时间
+    field: audit_time
+  - name: refuse_reason
+    label: 评论审核拒绝原因
+    field: refuse_reason
+  - name: comment_time
+    label: 用户评论时间
+    field: comment_time
+  - name: enable
+    label: 是否有效
+    field: enable
+  - name: sku_product_type
+    label: 商品类型
+    field: sku_product_type
+  review_level: data
+- name: ec_coupon
+  label: 电商优惠券转化
+  aliases:
+  - 优惠券转化明细
+  - 领券用券明细
+  - 优惠券明细
+  warehouse: ec
+  data_domain: ops
+  primary_key: coupon_unique_id
+  grain: one_row_per_user_coupon
+  physical_preferred:
+    table: dws_ec.dws_ops_df_coupon_transform_info
+    layer: dws
+    partition_col: dt
+  keys:
+    coupon_unique_id: coupon_unique_id
+    user_id: user_id
+    uuid: uuid
+    coupon_info_id: coupon_info_id
+    order_no: order_no
+  attributes:
+  - name: coupon_type
+    label: 优惠券类型
+    field: coupon_type
+  - name: coupon_name
+    label: 优惠券名称
+    field: coupon_name
+  - name: coupon_amount
+    label: 优惠券面额
+    field: coupon_amount
+  - name: receiver_time
+    label: 领取时间
+    field: receiver_time
+  - name: is_used
+    label: 是否已使用
+    field: is_used
+  - name: used_time
+    label: 使用时间
+    field: used_time
+  - name: coupon_status
+    label: 优惠券状态
+    field: coupon_status
+  - name: order_pay_time
+    label: 订单支付时间
+    field: order_pay_time
+  - name: order_terminal
+    label: 下单终端
+    field: order_terminal
+  review_level: data
+- name: ec_ad_order_attribution
+  label: 电商广告归因订单
+  aliases:
+  - 广告归因订单明细
+  - 订单归因明细
+  - 广告订单归因明细
+  warehouse: ec
+  data_domain: ad
+  primary_key: order_sku_no
+  grain: one_row_per_attributed_order_sku
+  physical_preferred:
+    table: dws_ec.dws_ad_df_user_order_attribution
+    layer: dws
+    partition_col: dt
+  keys:
+    order_sku_no: order_sku_no
+    order_no: order_no
+    user_id: user_id
+    uuid: uuid
+  attributes:
+  - name: order_time
+    label: 下单时间
+    field: order_time
+  - name: channel_name
+    label: 下单自归因渠道
+    field: channel_name
+  - name: agent_name
+    label: 代理商名称
+    field: agent_name
+  - name: two_media_name
+    label: 二级渠道名称
+    field: two_media_name
+  - name: three_media_name
+    label: 三级渠道名称
+    field: three_media_name
+  - name: attribution_time
+    label: 热云归因时间
+    field: attribution_time
+  - name: source_type
+    label: 数据来源
+    field: source_type
+  - name: sub_ts
+    label: 下单与归因时间差
+    field: sub_ts
+  - name: order_index
+    label: 用户第几笔下单
+    field: order_index
+  - name: order_amt
+    label: 商品成交金额
+    field: order_amt
+  - name: order_status
+    label: 订单状态
+    field: order_status
+  - name: pay_time
+    label: 支付时间
+    field: pay_time
+  - name: pay_amt
+    label: 实付金额
+    field: pay_amt
+  - name: pay_type
+    label: 支付方式
+    field: pay_type
+  review_level: data
+- name: ec_ad_register_attribution
+  label: 电商广告归因注册
+  aliases:
+  - 注册归因明细
+  - 广告注册归因明细
+  - 用户注册归因明细
+  warehouse: ec
+  data_domain: ad
+  primary_key: user_id + register_time
+  grain: one_row_per_attributed_register
+  physical_preferred:
+    table: dws_ec.dws_ad_di_user_register_attribution
+    layer: dws
+    partition_col: dt
+  keys:
+    user_id: user_id
+    uuid: uuid
+    register_time: register_time
+  attributes:
+  - name: channel_name
+    label: 注册自归因渠道
+    field: channel_name
+  - name: agent_name
+    label: 代理商名称
+    field: agent_name
+  - name: two_media_name
+    label: 二级渠道名称
+    field: two_media_name
+  - name: three_media_name
+    label: 三级渠道名称
+    field: three_media_name
+  - name: attribution_time
+    label: 热云归因时间
+    field: attribution_time
+  - name: source_type
+    label: 数据来源
+    field: source_type
+  - name: sub_ts
+    label: 注册与归因时间差
+    field: sub_ts
+  review_level: data
+- name: ec_ad_login_attribution
+  label: 电商广告归因登录
+  aliases:
+  - 登录归因明细
+  - 广告登录归因明细
+  - 用户登录归因明细
+  warehouse: ec
+  data_domain: ad
+  primary_key: user_id + login_time
+  grain: one_row_per_attributed_login
+  physical_preferred:
+    table: dws_ec.dws_ad_di_user_login_attribution
+    layer: dws
+    partition_col: dt
+  keys:
+    user_id: user_id
+    uuid: uuid
+    login_time: login_time
+  attributes:
+  - name: channel_name
+    label: 登录自归因渠道
+    field: channel_name
+  - name: agent_name
+    label: 代理商名称
+    field: agent_name
+  - name: two_media_name
+    label: 二级渠道名称
+    field: two_media_name
+  - name: three_media_name
+    label: 三级渠道名称
+    field: three_media_name
+  - name: attribution_time
+    label: 热云归因时间
+    field: attribution_time
+  - name: source_type
+    label: 数据来源
+    field: source_type
+  - name: sub_ts
+    label: 登录与归因时间差
+    field: sub_ts
+  review_level: data
+- name: ec_outbound_call
+  label: 电商运营外呼
+  aliases:
+  - 外呼明细
+  - 呼叫记录
+  - 运营外呼记录
+  warehouse: ec
+  data_domain: ops
+  primary_key: call_id
+  grain: one_row_per_outbound_call
+  physical_preferred:
+    table: dws_ec.dws_opt_df_outbound_call
+    layer: dws
+    partition_col: dt
+  keys:
+    call_id: call_id
+    user_id: user_id
+    tenant_id: tenant_id
+    message_batch_id: message_batch_id
+  attributes:
+  - name: phone
+    label: 手机号
+    field: phone
+  - name: platform_name
+    label: 外呼平台名称
+    field: platform_name
+  - name: send_time
+    label: 发送时间
+    field: send_time
+  - name: send_status
+    label: 发送状态
+    field: send_status
+  - name: callback_time
+    label: 回调时间
+    field: callback_time
+  - name: call_start_time
+    label: 呼出时间
+    field: call_start_time
+  - name: call_answer_time
+    label: 接听时间
+    field: call_answer_time
+  - name: call_end_time
+    label: 挂断时间
+    field: call_end_time
+  - name: call_duration
+    label: 接听时长
+    field: call_duration
+  - name: call_result
+    label: 呼叫结果
+    field: call_result
+  - name: call_result_code
+    label: 呼叫结果编码
+    field: call_result_code
+  - name: template_name
+    label: 模板名称
+    field: template_name
+  review_level: data
+- name: ec_sms
+  label: 电商运营短信
+  aliases:
+  - 短信明细
+  - 短信发送记录
+  - 运营短信记录
+  warehouse: ec
+  data_domain: ops
+  primary_key: sms_id
+  grain: one_row_per_sms
+  physical_preferred:
+    table: dws_ec.dws_opt_df_sms_info
+    layer: dws
+    partition_col: dt
+  keys:
+    sms_id: sms_id
+    user_id: user_id
+    tenant_id: tenant_id
+    message_batch_id: message_batch_id
+  attributes:
+  - name: sms_type
+    label: 短信类型
+    field: sms_type
+  - name: phone_no
+    label: 手机号
+    field: phone_no
+  - name: platform_name
+    label: 短信平台名称
+    field: platform_name
+  - name: template_id
+    label: 模板ID
+    field: template_id
+  - name: content
+    label: 短信内容
+    field: content
+  - name: send_status
+    label: 发送状态
+    field: send_status
+  - name: fail_reason
+    label: 失败原因
+    field: fail_reason
+  - name: send_time
+    label: 发送时间
+    field: send_time
+  - name: is_sms_market
+    label: 是否营销短信
+    field: is_sms_market
+  - name: is_sms_collection
+    label: 是否轻度催收短信
+    field: is_sms_collection
+  - name: title
+    label: 短信标题
+    field: title
+  - name: batch_send_type
+    label: 批次发送类型
+    field: batch_send_type
+  review_level: data
+- name: ec_search_recommend_event
+  label: 电商搜索推荐事件
+  aliases:
+  - 搜索推荐请求明细
+  - 搜索推荐事件明细
+  - 推荐搜索曝光点击明细
+  warehouse: ec
+  data_domain: bhv
+  primary_key: user_uuid + channel_type + event_type + terminal + sku_no + dt
+  grain: one_row_per_search_recommend_event_sku
+  physical_preferred:
+    table: ads_ec.ads_search_recommend_request_detail
+    layer: ads
+    partition_col: dt
+  keys:
+    user_uuid: user_uuid
+    sku_no: sku_no
+    channel_type: channel_type
+    event_type: event_type
+    terminal: terminal
+  attributes:
+  - name: channel_type
+    label: 渠道类型
+    field: channel_type
+  - name: event_type
+    label: 事件类型
+    field: event_type
+  - name: terminal
+    label: 终端
+    field: terminal
+  review_level: data
+- name: ec_user_category_tag
+  label: 电商用户品类偏好
+  aliases:
+  - 品类偏好标签
+  - 用户品类标签
+  - 用户类目偏好
+  warehouse: ec
+  data_domain: user
+  primary_key: user_id + type + category_id
+  grain: one_row_per_user_category_tag
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_category_tag
+    layer: dws
+    partition_col: dt
+  keys:
+    user_id: user_id
+    type: type
+    category_id: category_id
+  attributes:
+  - name: category_name
+    label: 类目名称
+    field: category_name
+  - name: browse_pv
+    label: 点击PV
+    field: browse_pv
+  - name: add_cart_pv
+    label: 加购PV
+    field: add_cart_pv
+  - name: no_pay_order_cnt
+    label: 提单未支付订单数
+    field: no_pay_order_cnt
+  - name: pay_order_cnt
+    label: 支付订单数
+    field: pay_order_cnt
+  - name: total_score
+    label: 总加权分
+    field: total_score
+  review_level: data
+- name: ec_user_brand_tag
+  label: 电商用户品牌偏好
+  aliases:
+  - 品牌偏好标签
+  - 用户品牌标签
+  - 用户品牌偏好表
+  warehouse: ec
+  data_domain: user
+  primary_key: user_id + brand_id
+  grain: one_row_per_user_brand_tag
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_brand_tag
+    layer: dws
+    partition_col: dt
+  keys:
+    user_id: user_id
+    brand_id: brand_id
+  attributes:
+  - name: brand_name
+    label: 品牌名称
+    field: brand_name
+  - name: browse_pv
+    label: 点击PV
+    field: browse_pv
+  - name: add_cart_pv
+    label: 加购PV
+    field: add_cart_pv
+  - name: no_pay_order_cnt
+    label: 提单未支付订单数
+    field: no_pay_order_cnt
+  - name: pay_order_cnt
+    label: 支付订单数
+    field: pay_order_cnt
+  - name: total_score
+    label: 总加权分
+    field: total_score
+  review_level: data
+- name: ec_user_coupon_tag
+  label: 电商用户营销偏好
+  aliases:
+  - 营销偏好标签
+  - 用户营销标签
+  - 用户优惠偏好
+  warehouse: ec
+  data_domain: user
+  primary_key: user_id + offline_marketing_prefer
+  grain: one_row_per_user_marketing_prefer
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_coupon_tag
+    layer: dws
+    partition_col: dt
+  keys:
+    user_id: user_id
+    offline_marketing_prefer: offline_marketing_prefer
+  attributes:
+  - name: offline_marketing_prefer
+    label: 营销偏好
+    field: offline_marketing_prefer
+  review_level: data
+- name: ec_user_behavior_tag
+  label: 电商用户行为标签
+  aliases:
+  - 行为标签
+  - 用户行为画像
+  - 登录支付行为标签
+  warehouse: ec
+  data_domain: user
+  primary_key: user_id
+  grain: one_row_per_user_behavior_tag
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_tag
+    layer: dws
+    partition_col: dt
+  keys:
+    user_id: user_id
+    uuid: uuid
+  attributes:
+  - name: offline_interval_between_login_payment
+    label: 近180天登录到支付时间间隔中位数
+    field: offline_interval_between_login_payment
+  - name: offline_repurchase_cycle
+    label: 近180天复购周期中位数
+    field: offline_repurchase_cycle
+  review_level: data
+- name: ec_user_summary
+  label: 电商用户行为交易汇总
+  aliases:
+  - 用户行为交易汇总
+  - 用户汇总宽表
+  - 用户交易行为汇总
+  warehouse: ec
+  data_domain: user
+  primary_key: user_id
+  grain: one_row_per_user_summary_snapshot
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_summary
+    layer: dws
+    partition_col: data_dt
+  keys:
+    user_id: user_id
+    uuid: uuid
+    tenant_id: tenant_id
+  attributes:
+  - name: registered_from
+    label: 注册渠道
+    field: registered_from
+  - name: is_new_max_member
+    label: 是否当天新开通会员
+    field: is_new_max_member
+  - name: is_max_member
+    label: 当前是否会员
+    field: is_max_member
+  - name: max_member_level
+    label: Max会员等级
+    field: max_member_level
+  - name: today_is_active
+    label: 当天是否活跃
+    field: today_is_active
+  - name: last_active_time
+    label: 最近活跃时间
+    field: last_active_time
+  - name: today_view_sku_cnt
+    label: 当天浏览SKU次数
+    field: today_view_sku_cnt
+  - name: first_order_time
+    label: 首笔订单时间
+    field: first_order_time
+  - name: last_order_time
+    label: 最近一笔订单时间
+    field: last_order_time
+  - name: acc_order_cnt
+    label: 累计订单数
+    field: acc_order_cnt
+  - name: acc_order_valid_cnt
+    label: 累计有效订单数
+    field: acc_order_valid_cnt
+  - name: active_city_name
+    label: 活跃城市
+    field: active_city_name
+  - name: active_platform_type_name
+    label: 活跃平台
+    field: active_platform_type_name
+  - name: activity_pv_last30d
+    label: 近30天活跃频次
+    field: activity_pv_last30d
+  - name: acc_order_pay_amount_last180d
+    label: 近180天累计支付金额
+    field: acc_order_pay_amount_last180d
+  - name: offline_average_order_value_prefer
+    label: 近180天客单价
+    field: offline_average_order_value_prefer
+  - name: pay_type_prefer
+    label: 支付方式偏好
+    field: pay_type_prefer
+  review_level: data
+- name: ec_user_terminal_funnel
+  label: 电商用户终端漏斗
+  aliases:
+  - 终端漏斗
+  - 用户终端行为漏斗
+  - 终端行为明细汇总
+  warehouse: ec
+  data_domain: user
+  primary_key: user_id + terminal + dt
+  grain: one_row_per_user_terminal_day
+  physical_preferred:
+    table: dws_ec.dws_user_di_user_terminal
+    layer: dws
+    partition_col: dt
+  keys:
+    user_id: user_id
+    uuid: uuid
+    terminal: terminal
+    tenant_id: tenant_id
+  attributes:
+  - name: full_site_cnt
+    label: 到站访问量PV
+    field: full_site_cnt
+  - name: full_browse_cnt
+    label: 商详访问量PV
+    field: full_browse_cnt
+  - name: full_order_confirm_cnt
+    label: 确认订单页访问量PV
+    field: full_order_confirm_cnt
+  - name: full_order_cnt
+    label: 创建成功订单量
+    field: full_order_cnt
+  - name: full_cashier_cnt
+    label: 收银台访问量PV
+    field: full_cashier_cnt
+  - name: full_pay_request_cnt
+    label: 支付请求访问量PV
+    field: full_pay_request_cnt
+  - name: full_pay_succeed_order_cnt
+    label: 支付成功订单量
+    field: full_pay_succeed_order_cnt
+  - name: full_pay_succeed_order_amt
+    label: 支付成功GMV
+    field: full_pay_succeed_order_amt
+  - name: risk_type
+    label: 授信类型
+    field: risk_type
+  - name: risk_status
+    label: 授信状态
+    field: risk_status
+  - name: quota_status
+    label: 额度状态
+    field: quota_status
+  - name: customer_type
+    label: 客户类型
+    field: customer_type
+  - name: channel_type
+    label: 渠道来源
+    field: channel_type
+  - name: full_valid_order_cnt
+    label: 有效订单量
+    field: full_valid_order_cnt
+  - name: full_valid_order_amt
+    label: 有效订单金额
+    field: full_valid_order_amt
+  - name: full_pay_request_order_cnt
+    label: 支付请求订单量
+    field: full_pay_request_order_cnt
+  review_level: data
+- name: ec_user_maori_tag
+  label: 电商用户品类毛利标签
+  aliases:
+  - 毛利标签
+  - 品类毛利标签
+  - 用户毛利标签
+  warehouse: ec
+  data_domain: user
+  primary_key: user_id + type + category_id
+  grain: one_row_per_user_category_maori_tag
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_maori_tag
+    layer: dws
+    partition_col: dt
+  keys:
+    user_id: user_id
+    type: type
+    category_id: category_id
+  attributes:
+  - name: category_name
+    label: 类目名称
+    field: category_name
+  - name: min_maori_rate
+    label: 最小毛利率
+    field: min_maori_rate
+  - name: max_maori_rate
+    label: 最大毛利率
+    field: max_maori_rate
+  review_level: data
+- name: ec_order_behavior_attribution
+  label: 电商订单行为归因
+  aliases:
+  - 订单行为归因明细
+  - 搜索推荐顺手买归因
+  - 行为归因订单明细
+  warehouse: ec
+  data_domain: bhv
+  primary_key: order_sku_no
+  grain: one_row_per_order_sku_behavior_attribution
+  physical_preferred:
+    table: dws_ec.dws_bhv_di_order_behavior_info
+    layer: dws
+    partition_col: dt
+  keys:
+    order_sku_no: order_sku_no
+    order_no: order_no
+    sku_no: sku_no
+    user_id: user_id
+    uuid: uuid
+  attributes:
+  - name: order_time
+    label: 下单时间
+    field: order_time
+  - name: af_first_visit_1_jump
+    label: 首访后1跳事件
+    field: af_first_visit_1_jump
+  - name: bf_commodity_detail_1_jump
+    label: 商详前1跳事件
+    field: bf_commodity_detail_1_jump
+  - name: channel_type
+    label: 行为入口分类
+    field: channel_type
+  - name: is_add_on_order
+    label: 是否顺手买订单
+    field: is_add_on_order
+  - name: is_sub_sku
+    label: 是否副商品
+    field: is_sub_sku
+  review_level: data
+- name: ec_ad_funnel_transform
+  label: 电商广告漏斗转化
+  aliases:
+  - 广告漏斗转化汇总
+  - 广告漏斗汇总
+  - 投放漏斗转化
+  warehouse: ec
+  data_domain: ad
+  primary_key: report_date + channel_name + one_media_id + two_media_id + three_media_id
+  grain: one_row_per_ad_channel_media_day
+  physical_preferred:
+    table: dws_ec.dws_ad_df_ad_funnel_transform_data
+    layer: dws
+    partition_col: dt
+  keys:
+    report_date: report_date
+    channel_name: channel_name
+    one_media_id: one_media_id
+    two_media_id: two_media_id
+    three_media_id: three_media_id
+  attributes:
+  - name: two_media_name
+    label: 二级渠道名称
+    field: two_media_name
+  - name: three_media_name
+    label: 三级渠道名称
+    field: three_media_name
+  - name: install_cnt
+    label: 安装用户数
+    field: install_cnt
+  - name: register_user_cnt
+    label: 注册用户数
+    field: register_user_cnt
+  - name: login_user_cnt
+    label: 登录用户数
+    field: login_user_cnt
+  - name: create_order_user_cnt
+    label: 下单用户数
+    field: create_order_user_cnt
+  - name: create_order_amt
+    label: 总下单金额
+    field: create_order_amt
+  - name: pay_user_cnt
+    label: 支付用户数
+    field: pay_user_cnt
+  - name: pay_amt
+    label: 总支付金额
+    field: pay_amt
+  - name: cash_payment_user_cnt
+    label: 现金支付用户数
+    field: cash_payment_user_cnt
+  - name: cash_payment_amt
+    label: 现金支付金额
+    field: cash_payment_amt
+  - name: t30_pay_amt
+    label: T30总支付金额
+    field: t30_pay_amt
+  review_level: data
+- name: ec_customer_process
+  label: 电商客服工单
+  aliases:
+  - 客服工单明细
+  - 工单明细
+  - 客服流程实例
+  warehouse: ec
+  data_domain: cus
+  primary_key: process_instance_id
+  grain: one_row_per_customer_process
+  physical_preferred:
+    table: dws_ec.dws_cus_df_process_instance_info
+    layer: dws
+    partition_col: dt
+  keys:
+    process_instance_id: process_instance_id
+    user_id: user_id
+    customer_id: customer_id
+    session_id: session_id
+  attributes:
+  - name: process_instance_state
+    label: 工单状态
+    field: process_instance_state
+  - name: is_closed
+    label: 是否关闭
+    field: is_closed
+  - name: priority
+    label: 优先级
+    field: priority
+  - name: source
+    label: 工单来源
+    field: source
+  - name: create_time
+    label: 创建时间
+    field: create_time
+  - name: close_time
+    label: 关闭时间
+    field: close_time
+  - name: feedback_source
+    label: 反馈来源
+    field: feedback_source
+  - name: question_cat_level1
+    label: 问题一级分类
+    field: question_cat_level1
+  - name: user_request_level1
+    label: 客户一级诉求
+    field: user_request_level1
+  - name: supplier_name
+    label: 供应商名称
+    field: supplier_name
+  review_level: data

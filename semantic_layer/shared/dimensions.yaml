@@ -1,0 +1,1180 @@
+version: 2
+description: Shared dimensions referenced by scenario semantic packages.
+dimensions:
+- name: user.risk_level
+  label: 风险等级
+  entity: fin_user
+  warehouse: fin
+  data_domain: user
+  physical_mapping:
+    table: dim.dim_user_df_base_info
+    field: risk_level
+  review_level: business
+- name: user.quota_status
+  label: 额度状态
+  entity: fin_user
+  warehouse: fin
+  data_domain: user
+  physical_mapping:
+    table: dim.dim_user_df_base_info
+    field: quota_status
+  review_level: business
+- name: user.apply_time
+  label: 最近一次授信成功时间
+  entity: ec_user
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dim_ec.dim_df_user_base_info
+    field: apply_time
+  review_level: data
+- name: order.pay_time
+  label: 支付时间
+  entity: ec_order
+  warehouse: ec
+  data_domain: trade
+  physical_mapping:
+    table: dwd_ec.dwd_trade_df_order_detail
+    field: pay_time
+  review_level: data
+- name: user.tenant_id
+  label: 租户ID
+  entity: ec_user
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dim_ec.dim_df_user_base_info
+    field: tenant_id
+  review_level: data
+- name: user.tenant_name
+  label: 租户名称
+  aliases:
+  - 租户
+  - 站点
+  entity: ec_user
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dim_ec.dim_df_user_base_info
+    field: tenant_name
+  review_level: business
+- name: user.dz_score
+  label: 贷中分
+  entity: ec_user
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dim_ec.dim_df_user_base_info
+    field: dz_score
+  review_level: business
+- name: user.vcc_customer_type
+  label: VCC客户类型
+  entity: ec_user
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dim_ec.dim_df_user_base_info
+    field: vcc_customer_type
+  review_level: business
+- name: user_summary.registered_from
+  label: 注册渠道
+  aliases:
+  - 用户注册渠道
+  - 来源渠道
+  entity: ec_user_summary
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_summary
+    field: registered_from
+  review_level: business
+- name: user_summary.max_member_status
+  label: MAX会员状态
+  aliases:
+  - 是否MAX会员
+  - 会员状态
+  entity: ec_user_summary
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_summary
+    field: is_max_member
+  review_level: business
+- name: user_summary.max_member_type
+  label: MAX会员类型
+  aliases:
+  - 会员类型
+  entity: ec_user_summary
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_summary
+    field: max_member_type
+  review_level: business
+- name: user_summary.app_channel
+  label: APP安装渠道
+  aliases:
+  - 安装渠道
+  - APP渠道
+  entity: ec_user_summary
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_summary
+    field: app_channel
+  review_level: business
+- name: user_summary.active_city
+  label: 活跃城市
+  aliases:
+  - 用户活跃城市
+  entity: ec_user_summary
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_summary
+    field: active_city_name
+  review_level: business
+- name: user_summary.active_platform
+  label: 活跃平台
+  aliases:
+  - 用户活跃平台
+  entity: ec_user_summary
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_summary
+    field: active_platform_type_name
+  review_level: business
+- name: user_summary.pay_type_prefer
+  label: 支付方式偏好
+  aliases:
+  - 支付偏好
+  entity: ec_user_summary
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_summary
+    field: pay_type_prefer
+  review_level: business
+- name: order.order_date
+  label: 下单日期
+  entity: ec_order
+  warehouse: ec
+  data_domain: trade
+  physical_mapping:
+    table: dwd_ec.dwd_trade_df_order_detail
+    field: order_time
+  review_level: data
+- name: order.status_group
+  label: 订单状态分组
+  entity: ec_order
+  warehouse: ec
+  data_domain: trade
+  physical_mapping:
+    table: dws_ec.dws_trade_order_detail
+    field: order_status_group
+  review_level: business
+- name: order.status
+  label: 原始订单状态
+  aliases:
+  - 订单状态编码
+  - 订单状态明细
+  entity: ec_order
+  warehouse: ec
+  data_domain: trade
+  physical_mapping:
+    table: dwd_ec.dwd_trade_df_order_detail
+    field: order_status
+  enum_source:
+    table: dim_ec.dim_order_status
+    key_field: order_status
+    label_field: order_status_name
+  review_level: business
+- name: order.terminal_group
+  label: 终端分组
+  aliases:
+  - 终端
+  - 下单终端
+  entity: ec_order
+  warehouse: ec
+  data_domain: trade
+  physical_mapping:
+    table: dws_ec.dws_trade_order_detail
+    field: terminal_group
+  review_level: business
+- name: merchant.type
+  label: 商家类型
+  aliases:
+  - 自营
+  - POP
+  - 自营和POP
+  - 店铺类型
+  entity: ec_order
+  warehouse: ec
+  data_domain: trade
+  physical_mapping:
+    table: dws_ec.dws_trade_order_detail
+    field: merchant_type
+  review_level: business
+- name: sku.category_l1
+  label: 一级类目
+  aliases:
+  - 一级分类
+  - 类目
+  entity: ec_sku
+  warehouse: ec
+  data_domain: sku
+  physical_mapping:
+    table: dwd_ec.dwd_sku_df_sku_info
+    field: first_category_name
+  review_level: business
+- name: sku.category_l2
+  label: 二级类目
+  entity: ec_sku
+  warehouse: ec
+  data_domain: sku
+  physical_mapping:
+    table: dwd_ec.dwd_sku_df_sku_info
+    field: second_category_name
+  review_level: business
+- name: sku.category_l3
+  label: 三级类目
+  entity: ec_sku
+  warehouse: ec
+  data_domain: sku
+  physical_mapping:
+    table: dwd_ec.dwd_sku_df_sku_info
+    field: third_category_name
+  review_level: business
+- name: sku.brand
+  label: 品牌
+  aliases:
+  - 品牌名称
+  entity: ec_sku
+  warehouse: ec
+  data_domain: sku
+  physical_mapping:
+    table: dwd_ec.dwd_sku_df_sku_info
+    field: brand_name
+  review_level: business
+- name: sku.product_type
+  label: 商品类型
+  entity: ec_sku
+  warehouse: ec
+  data_domain: sku
+  physical_mapping:
+    table: dwd_ec.dwd_sku_df_sku_info
+    field: product_type_name
+  review_level: business
+- name: sku.super_sku_flag
+  label: 是否超级标品
+  aliases:
+  - 超级标品
+  - 套现商品标记
+  - 非套现商品标记
+  entity: ec_order_sku
+  warehouse: ec
+  data_domain: sku
+  physical_mapping:
+    table: dws_ec.dws_trade_order_detail
+    field: is_super_sku
+  review_level: business
+- name: behavior.terminal
+  label: 行为终端
+  aliases:
+  - 终端
+  - 访问终端
+  entity: ec_behavior_event
+  warehouse: ec
+  data_domain: bhv
+  physical_mapping:
+    table: dwd_ec.dwd_bhv_di_data_tracking_events
+    field: terminal
+  review_level: business
+- name: login.terminal
+  label: 登录终端
+  aliases:
+  - 登录设备终端
+  - 登录端
+  entity: ec_login_event
+  warehouse: ec
+  data_domain: bhv
+  physical_mapping:
+    table: dwd_ec.dwd_bhv_di_uuid_login_data
+    field: terminal
+  review_level: business
+- name: login.channel_name
+  label: 登录来源渠道
+  aliases:
+  - 登录渠道
+  - 登录来源
+  entity: ec_login_event
+  warehouse: ec
+  data_domain: bhv
+  physical_mapping:
+    table: dwd_ec.dwd_bhv_di_uuid_login_data
+    field: channel_name
+  review_level: business
+- name: login.event
+  label: 登录事件
+  aliases:
+  - 登录事件名称
+  entity: ec_login_event
+  warehouse: ec
+  data_domain: bhv
+  physical_mapping:
+    table: dwd_ec.dwd_bhv_di_uuid_login_data
+    field: event
+  review_level: business
+- name: login.log_hour
+  label: 登录小时
+  aliases:
+  - 登录时段
+  - 登录时间段
+  entity: ec_login_event
+  warehouse: ec
+  data_domain: bhv
+  physical_mapping:
+    table: dwd_ec.dwd_bhv_di_uuid_login_data
+    field: log_hour
+  review_level: business
+- name: user_terminal.terminal
+  label: 用户终端
+  aliases:
+  - 访问终端
+  - 漏斗终端
+  entity: ec_user_terminal_funnel
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_di_user_terminal
+    field: terminal
+  review_level: business
+- name: user_terminal.risk_type
+  label: 终端授信类型
+  aliases:
+  - 授信类型
+  entity: ec_user_terminal_funnel
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_di_user_terminal
+    field: risk_type
+  review_level: business
+- name: user_terminal.quota_status
+  label: 终端额度状态
+  aliases:
+  - 额度状态
+  entity: ec_user_terminal_funnel
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_di_user_terminal
+    field: quota_status
+  review_level: business
+- name: user_terminal.customer_type
+  label: 终端客户类型
+  aliases:
+  - 客户类型
+  - 新老客
+  entity: ec_user_terminal_funnel
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_di_user_terminal
+    field: customer_type
+  review_level: business
+- name: user_terminal.channel_type
+  label: 终端渠道来源
+  aliases:
+  - 渠道来源
+  - 流量渠道
+  entity: ec_user_terminal_funnel
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_di_user_terminal
+    field: channel_type
+  review_level: business
+- name: cart.selected
+  label: 购物车是否选中
+  aliases:
+  - 加购是否选中
+  - 购物车选中状态
+  entity: ec_cart
+  warehouse: ec
+  data_domain: sku
+  physical_mapping:
+    table: dwd_ec.dwd_sku_df_user_shop_cart
+    field: selected
+  review_level: business
+- name: cart.sku_source
+  label: 加购商品来源
+  aliases:
+  - 购物车商品来源
+  - 加购来源
+  entity: ec_cart
+  warehouse: ec
+  data_domain: sku
+  physical_mapping:
+    table: dwd_ec.dwd_sku_df_user_shop_cart
+    field: sku_source
+  enum_source:
+    table: dim_ec.dim_sku_source
+    key_field: sku_source
+    label_field: sku_source_name
+  review_level: business
+- name: browse.terminal
+  label: 浏览终端
+  aliases:
+  - 商品浏览终端
+  - 浏览端
+  entity: ec_sku_browse
+  warehouse: ec
+  data_domain: sku
+  physical_mapping:
+    table: dwd_ec.dwd_sku_df_user_browse_info
+    field: terminal_name
+  review_level: business
+- name: shipping.delivery_status
+  label: 运单状态
+  aliases:
+  - 物流状态
+  - 配送状态
+  entity: ec_shipping
+  warehouse: ec
+  data_domain: logi
+  physical_mapping:
+    table: dwd_ec.dwd_logi_df_order_shipping_detail
+    field: delivery_status
+  enum_source:
+    table: dim_ec.dim_delivery_status
+    key_field: delivery_status
+    label_field: delivery_status_name
+  review_level: business
+- name: shipping.shipment_type
+  label: 配送方式
+  aliases:
+  - 物流配送方式
+  entity: ec_shipping
+  warehouse: ec
+  data_domain: logi
+  physical_mapping:
+    table: dwd_ec.dwd_logi_df_order_shipping_detail
+    field: shipment_type
+  review_level: business
+- name: shipping.express_company
+  label: 快递公司
+  aliases:
+  - 物流公司
+  entity: ec_shipping
+  warehouse: ec
+  data_domain: logi
+  physical_mapping:
+    table: dwd_ec.dwd_logi_df_order_shipping_detail
+    field: express_company_name
+  review_level: business
+- name: shipping.trace_status
+  label: 物流轨迹状态
+  aliases:
+  - 轨迹状态
+  - 物流轨迹
+  entity: ec_shipping
+  warehouse: ec
+  data_domain: logi
+  physical_mapping:
+    table: dwd_ec.dwd_logi_df_order_shipping_detail
+    field: trace_status
+  enum_source:
+    table: dim_ec.dim_trace_status
+    key_field: trace_status
+    label_field: trace_status_name
+  review_level: business
+- name: after_sales.service_type
+  label: 售后发货阶段
+  aliases:
+  - 售后阶段
+  - 发货前后
+  entity: ec_after_sales
+  warehouse: ec
+  data_domain: as
+  physical_mapping:
+    table: dwd_ec.dwd_as_df_order_after_sales_detail
+    field: service_type
+  review_level: business
+- name: after_sales.deal_status
+  label: 售后处理状态
+  aliases:
+  - 售后状态
+  - 处理状态
+  entity: ec_after_sales
+  warehouse: ec
+  data_domain: as
+  physical_mapping:
+    table: dwd_ec.dwd_as_df_order_after_sales_detail
+    field: deal_status_name
+  review_level: business
+- name: after_sales.apply_reason
+  label: 售后申请原因
+  aliases:
+  - 售后原因
+  - 申请原因
+  entity: ec_after_sales
+  warehouse: ec
+  data_domain: as
+  physical_mapping:
+    table: dwd_ec.dwd_as_df_order_after_sales_detail
+    field: apply_reason_name
+  review_level: business
+- name: comment.score
+  label: 评论评分
+  aliases:
+  - 商品评分
+  - 评分
+  entity: ec_comment
+  warehouse: ec
+  data_domain: as
+  physical_mapping:
+    table: dwd_ec.dwd_as_df_order_comment_info
+    field: score
+  review_level: business
+- name: comment.status
+  label: 评论审核状态
+  aliases:
+  - 评价审核状态
+  entity: ec_comment
+  warehouse: ec
+  data_domain: as
+  physical_mapping:
+    table: dwd_ec.dwd_as_df_order_comment_info
+    field: status
+  review_level: business
+- name: coupon.type
+  label: 优惠券类型
+  aliases:
+  - 券类型
+  entity: ec_coupon
+  warehouse: ec
+  data_domain: ops
+  physical_mapping:
+    table: dws_ec.dws_ops_df_coupon_transform_info
+    field: coupon_type
+  review_level: business
+- name: coupon.status
+  label: 优惠券状态
+  aliases:
+  - 券状态
+  entity: ec_coupon
+  warehouse: ec
+  data_domain: ops
+  physical_mapping:
+    table: dws_ec.dws_ops_df_coupon_transform_info
+    field: coupon_status
+  review_level: business
+- name: coupon.receiver_terminal
+  label: 领券终端
+  aliases:
+  - 优惠券领取终端
+  entity: ec_coupon
+  warehouse: ec
+  data_domain: ops
+  physical_mapping:
+    table: dws_ec.dws_ops_df_coupon_transform_info
+    field: receiver_terminal
+  review_level: business
+- name: ad.channel_name
+  label: 广告归因渠道
+  aliases:
+  - 投放渠道
+  - 广告渠道
+  entity: ec_ad_order_attribution
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_df_user_order_attribution
+    field: channel_name
+  review_level: business
+- name: ad.agent_name
+  label: 广告代理商
+  aliases:
+  - 代理商
+  entity: ec_ad_order_attribution
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_df_user_order_attribution
+    field: agent_name
+  review_level: business
+- name: ad.source_type
+  label: 广告来源类型
+  aliases:
+  - 归因来源类型
+  entity: ec_ad_order_attribution
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_df_user_order_attribution
+    field: source_type
+  review_level: business
+- name: ad_register.channel_name
+  label: 注册归因渠道
+  aliases:
+  - 广告注册渠道
+  - 注册广告渠道
+  entity: ec_ad_register_attribution
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_di_user_register_attribution
+    field: channel_name
+  review_level: business
+- name: ad_register.agent_name
+  label: 注册归因代理商
+  aliases:
+  - 注册广告代理商
+  entity: ec_ad_register_attribution
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_di_user_register_attribution
+    field: agent_name
+  review_level: business
+- name: ad_register.source_type
+  label: 注册归因来源类型
+  aliases:
+  - 注册广告来源类型
+  entity: ec_ad_register_attribution
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_di_user_register_attribution
+    field: source_type
+  review_level: business
+- name: ad_login.channel_name
+  label: 登录归因渠道
+  aliases:
+  - 广告登录渠道
+  - 登录广告渠道
+  entity: ec_ad_login_attribution
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_di_user_login_attribution
+    field: channel_name
+  review_level: business
+- name: ad_login.agent_name
+  label: 登录归因代理商
+  aliases:
+  - 登录广告代理商
+  entity: ec_ad_login_attribution
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_di_user_login_attribution
+    field: agent_name
+  review_level: business
+- name: ad_login.source_type
+  label: 登录归因来源类型
+  aliases:
+  - 登录广告来源类型
+  entity: ec_ad_login_attribution
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_di_user_login_attribution
+    field: source_type
+  review_level: business
+- name: order_behavior.channel_type
+  label: 订单行为入口
+  aliases:
+  - 订单来源入口
+  - 行为入口
+  - 下单入口
+  entity: ec_order_behavior_attribution
+  warehouse: ec
+  data_domain: bhv
+  physical_mapping:
+    table: dws_ec.dws_bhv_di_order_behavior_info
+    field: channel_type
+  review_level: business
+- name: order_behavior.first_visit_jump
+  label: 首访后1跳事件
+  aliases:
+  - 首访后跳转
+  entity: ec_order_behavior_attribution
+  warehouse: ec
+  data_domain: bhv
+  physical_mapping:
+    table: dws_ec.dws_bhv_di_order_behavior_info
+    field: af_first_visit_1_jump
+  review_level: business
+- name: order_behavior.detail_prev_page
+  label: 商详前1跳事件
+  aliases:
+  - 商详前页面
+  - 商详来源页面
+  entity: ec_order_behavior_attribution
+  warehouse: ec
+  data_domain: bhv
+  physical_mapping:
+    table: dws_ec.dws_bhv_di_order_behavior_info
+    field: bf_commodity_detail_1_jump
+  review_level: business
+- name: order_behavior.add_on_flag
+  label: 是否顺手买订单
+  aliases:
+  - 顺手买
+  - 加购附加购
+  entity: ec_order_behavior_attribution
+  warehouse: ec
+  data_domain: bhv
+  physical_mapping:
+    table: dws_ec.dws_bhv_di_order_behavior_info
+    field: is_add_on_order
+  review_level: business
+- name: ad_funnel.channel_name
+  label: 广告漏斗渠道
+  aliases:
+  - 广告渠道
+  - 自归因渠道
+  entity: ec_ad_funnel_transform
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_df_ad_funnel_transform_data
+    field: channel_name
+  review_level: business
+- name: ad_funnel.one_media_id
+  label: 广告一级媒体ID
+  aliases:
+  - 一级媒体
+  - 账户层级
+  entity: ec_ad_funnel_transform
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_df_ad_funnel_transform_data
+    field: one_media_id
+  review_level: business
+- name: ad_funnel.two_media_name
+  label: 广告二级媒体名称
+  aliases:
+  - 二级媒体
+  - 计划名称
+  entity: ec_ad_funnel_transform
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_df_ad_funnel_transform_data
+    field: two_media_name
+  review_level: business
+- name: ad_funnel.three_media_name
+  label: 广告三级媒体名称
+  aliases:
+  - 三级媒体
+  - 单元创意关键词
+  entity: ec_ad_funnel_transform
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_df_ad_funnel_transform_data
+    field: three_media_name
+  review_level: business
+- name: ad_delivery.channel_name
+  label: 投放媒体渠道
+  aliases:
+  - 广告投放渠道
+  - 投放渠道
+  entity: ec_ad_delivery_hourly
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dwd_ec.dwd_ad_hi_delivery_data
+    field: channel_name
+  review_level: business
+- name: ad_delivery.report_hour
+  label: 投放小时
+  aliases:
+  - 广告投放小时
+  - 报表小时
+  entity: ec_ad_delivery_hourly
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dwd_ec.dwd_ad_hi_delivery_data
+    field: report_hour
+  review_level: business
+- name: ad_delivery.two_media_name
+  label: 投放二级媒体名称
+  aliases:
+  - 投放计划名称
+  - 广告投放二级媒体
+  entity: ec_ad_delivery_hourly
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dwd_ec.dwd_ad_hi_delivery_data
+    field: two_media_name
+  review_level: business
+- name: ad_tracking.channel_name
+  label: 归因媒体渠道
+  aliases:
+  - 热云归因渠道
+  - 广告归因渠道
+  entity: ec_ad_tracking_attribution
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dwd_ec.dwd_ad_di_tracking_io_data
+    field: channel_name
+  review_level: business
+- name: ad_tracking.event_name
+  label: 归因事件
+  aliases:
+  - 热云归因事件
+  - 广告归因事件
+  entity: ec_ad_tracking_attribution
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dwd_ec.dwd_ad_di_tracking_io_data
+    field: event_name
+  review_level: business
+- name: ad_tracking.source_type
+  label: 归因来源类型
+  aliases:
+  - 热云来源类型
+  - 广告归因来源类型
+  entity: ec_ad_tracking_attribution
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dwd_ec.dwd_ad_di_tracking_io_data
+    field: source_type
+  review_level: business
+- name: ad_waterfall.channel_name
+  label: 广告瀑布流渠道
+  aliases:
+  - 瀑布流渠道
+  - 广告瀑布渠道
+  entity: ec_ad_waterfall_transform
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_df_ad_transform_data
+    field: channel_name
+  review_level: business
+- name: ad_waterfall.two_media_name
+  label: 广告瀑布流二级媒体名称
+  aliases:
+  - 瀑布流二级媒体
+  - 广告瀑布流计划名称
+  entity: ec_ad_waterfall_transform
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_df_ad_transform_data
+    field: two_media_name
+  review_level: business
+- name: ad_waterfall.three_media_name
+  label: 广告瀑布流三级媒体名称
+  aliases:
+  - 瀑布流三级媒体
+  - 广告瀑布流单元创意关键词
+  entity: ec_ad_waterfall_transform
+  warehouse: ec
+  data_domain: ad
+  physical_mapping:
+    table: dws_ec.dws_ad_df_ad_transform_data
+    field: three_media_name
+  review_level: business
+- name: sku_user_summary.category_l1
+  label: 商品用户汇总一级类目
+  aliases:
+  - 商品用户汇总类目
+  - SKU用户汇总一级类目
+  entity: ec_sku_user_summary
+  warehouse: ec
+  data_domain: sku
+  physical_mapping:
+    table: dws_ec.dws_sku_di_sku_user_summary_info
+    field: first_category_name
+  review_level: business
+- name: sku_user_summary.brand_name
+  label: 商品用户汇总品牌
+  aliases:
+  - SKU用户汇总品牌
+  entity: ec_sku_user_summary
+  warehouse: ec
+  data_domain: sku
+  physical_mapping:
+    table: dws_ec.dws_sku_di_sku_user_summary_info
+    field: brand_name
+  review_level: business
+- name: outbound.platform_name
+  label: 外呼平台
+  aliases:
+  - 外呼平台名称
+  entity: ec_outbound_call
+  warehouse: ec
+  data_domain: ops
+  physical_mapping:
+    table: dws_ec.dws_opt_df_outbound_call
+    field: platform_name
+  review_level: business
+- name: outbound.send_status
+  label: 外呼发送状态
+  aliases:
+  - 外呼状态
+  entity: ec_outbound_call
+  warehouse: ec
+  data_domain: ops
+  physical_mapping:
+    table: dws_ec.dws_opt_df_outbound_call
+    field: send_status
+  review_level: business
+- name: outbound.call_result_code
+  label: 外呼结果编码
+  aliases:
+  - 外呼结果
+  - 呼叫结果
+  entity: ec_outbound_call
+  warehouse: ec
+  data_domain: ops
+  physical_mapping:
+    table: dws_ec.dws_opt_df_outbound_call
+    field: call_result_code
+  review_level: business
+- name: sms.type
+  label: 短信类型
+  aliases:
+  - 消息类型
+  entity: ec_sms
+  warehouse: ec
+  data_domain: ops
+  physical_mapping:
+    table: dws_ec.dws_opt_df_sms_info
+    field: sms_type
+  review_level: business
+- name: sms.platform_name
+  label: 短信平台
+  aliases:
+  - 短信平台名称
+  entity: ec_sms
+  warehouse: ec
+  data_domain: ops
+  physical_mapping:
+    table: dws_ec.dws_opt_df_sms_info
+    field: platform_name
+  review_level: business
+- name: sms.send_status
+  label: 短信发送状态
+  aliases:
+  - 短信状态
+  entity: ec_sms
+  warehouse: ec
+  data_domain: ops
+  physical_mapping:
+    table: dws_ec.dws_opt_df_sms_info
+    field: send_status
+  review_level: business
+- name: search.channel_type
+  label: 搜索推荐渠道类型
+  aliases:
+  - 搜索推荐渠道
+  - 搜索推荐类型
+  entity: ec_search_recommend_event
+  warehouse: ec
+  data_domain: bhv
+  physical_mapping:
+    table: ads_ec.ads_search_recommend_request_detail
+    field: channel_type
+  review_level: business
+- name: search.event_type
+  label: 搜索推荐事件类型
+  aliases:
+  - 搜索推荐点击曝光
+  - 点击曝光类型
+  entity: ec_search_recommend_event
+  warehouse: ec
+  data_domain: bhv
+  physical_mapping:
+    table: ads_ec.ads_search_recommend_request_detail
+    field: event_type
+  review_level: business
+- name: search.terminal
+  label: 搜索推荐终端
+  aliases:
+  - 搜索终端
+  - 推荐终端
+  entity: ec_search_recommend_event
+  warehouse: ec
+  data_domain: bhv
+  physical_mapping:
+    table: ads_ec.ads_search_recommend_request_detail
+    field: terminal
+  review_level: business
+- name: user_category_tag.type
+  label: 偏好类目层级
+  aliases:
+  - 类目偏好层级
+  - 品类偏好层级
+  entity: ec_user_category_tag
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_category_tag
+    field: type
+  review_level: business
+- name: user_category_tag.category_name
+  label: 偏好类目名称
+  aliases:
+  - 品类偏好
+  - 类目偏好
+  entity: ec_user_category_tag
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_category_tag
+    field: category_name
+  review_level: business
+- name: user_brand_tag.brand_name
+  label: 偏好品牌名称
+  aliases:
+  - 品牌偏好
+  - 用户品牌偏好
+  entity: ec_user_brand_tag
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_brand_tag
+    field: brand_name
+  review_level: business
+- name: user_coupon_tag.marketing_prefer
+  label: 营销偏好类型
+  aliases:
+  - 优惠券偏好
+  - 用户营销偏好
+  entity: ec_user_coupon_tag
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_coupon_tag
+    field: offline_marketing_prefer
+  review_level: business
+- name: user_behavior_tag.login_pay_interval
+  label: 登录到支付间隔
+  aliases:
+  - 登录支付间隔
+  entity: ec_user_behavior_tag
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_tag
+    field: offline_interval_between_login_payment
+  review_level: business
+- name: user_behavior_tag.repurchase_cycle
+  label: 复购周期
+  aliases:
+  - 用户复购周期
+  entity: ec_user_behavior_tag
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_tag
+    field: offline_repurchase_cycle
+  review_level: business
+- name: user_maori_tag.type
+  label: 毛利标签类目层级
+  aliases:
+  - 毛利类目层级
+  - 毛利标签层级
+  entity: ec_user_maori_tag
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_maori_tag
+    field: type
+  review_level: business
+- name: user_maori_tag.category_name
+  label: 毛利标签类目名称
+  aliases:
+  - 毛利类目
+  - 毛利标签类目
+  entity: ec_user_maori_tag
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_maori_tag
+    field: category_name
+  review_level: business
+- name: user_maori_tag.min_maori_rate
+  label: 最小毛利率
+  aliases:
+  - 最低毛利率
+  - 毛利率下限
+  entity: ec_user_maori_tag
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_maori_tag
+    field: min_maori_rate
+  review_level: business
+- name: user_maori_tag.max_maori_rate
+  label: 最大毛利率
+  aliases:
+  - 最高毛利率
+  - 毛利率上限
+  entity: ec_user_maori_tag
+  warehouse: ec
+  data_domain: user
+  physical_mapping:
+    table: dws_ec.dws_user_df_user_maori_tag
+    field: max_maori_rate
+  review_level: business
+- name: customer_process.state
+  label: 工单状态
+  aliases:
+  - 客服工单状态
+  entity: ec_customer_process
+  warehouse: ec
+  data_domain: cus
+  physical_mapping:
+    table: dws_ec.dws_cus_df_process_instance_info
+    field: process_instance_state
+  review_level: business
+- name: customer_process.feedback_source
+  label: 反馈来源
+  aliases:
+  - 工单反馈来源
+  entity: ec_customer_process
+  warehouse: ec
+  data_domain: cus
+  physical_mapping:
+    table: dws_ec.dws_cus_df_process_instance_info
+    field: feedback_source
+  review_level: business
+- name: customer_process.question_cat_l1
+  label: 一级问题分类
+  aliases:
+  - 问题分类一级
+  - 工单一级问题分类
+  entity: ec_customer_process
+  warehouse: ec
+  data_domain: cus
+  physical_mapping:
+    table: dws_ec.dws_cus_df_process_instance_info
+    field: question_cat_level1
+  review_level: business
+- name: customer_process.request_l1
+  label: 一级客户诉求
+  aliases:
+  - 客户诉求一级
+  - 工单一级客户诉求
+  entity: ec_customer_process
+  warehouse: ec
+  data_domain: cus
+  physical_mapping:
+    table: dws_ec.dws_cus_df_process_instance_info
+    field: user_request_level1
+  review_level: business

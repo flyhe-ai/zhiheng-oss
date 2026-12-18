@@ -1,0 +1,27 @@
+.published-relation-graph {
+  margin-block: 12px;
+  max-width: 100%;
+}
+.published-relation-original,
+.published-relation-graph code,
+.published-relation-graph .fine-neighbors .ant-btn {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.published-linked-revisions {
+  padding: 0;
+  list-style: none;
+}
+.published-linked-revisions li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding-block: 6px;
+  border-bottom: 1px solid var(--zh-border);
+  overflow-wrap: anywhere;
+}
+.published-linked-revisions code {
+  min-width: 0;
+  color: var(--zh-muted);
+}

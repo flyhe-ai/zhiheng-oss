@@ -1,0 +1,22 @@
+version: 1
+first_metrics:
+- ec_gmv
+- ec_refund_amount
+- ec_valid_order_cnt
+review:
+  assigned_to: demo-reviewer
+  authorization: 仅供本地合成样例演示
+refund_amount:
+  scope_status: approved
+  approved_by: demo-reviewer
+  source: 示例规则，仅供本地试算
+  definition: 成功退款流水的实际资金退款金额
+  excluded_definition: 不采用每订单最新售后记录汇总作为累计资金退款
+  candidate_table: dwd_ec.dwd_trade_df_refund_flow_record
+  candidate_key: id
+  candidate_measure: refund_amt
+  success_time_status: pending_evidence
+  limitations:
+  - refund_time 是申请时间，notify_time 是通知时间，updated_time 是更新时间；均未证明为退款成功时间
+  - 候选表来自 示例渠道 退款流水，跨系统及退款渠道覆盖仍需核查
+  - 只确认业务范围，不自动批准未核验的字段映射、日期或生产发布

@@ -1,0 +1,452 @@
+version: 2
+description: Shared business concepts that can be reused by scenarios.
+concepts:
+- name: valid_order
+  label: 有效订单
+  aliases:
+  - 有效单
+  - 有效订单量
+  entity: ec_order
+  warehouse: ec
+  data_domain: trade
+  definition: 已支付且订单状态为待发货、待收货、发货中或已完成的订单。
+  condition: order_status IN (12, 13, 14, 21) AND pay_status = 3
+  shortcut: order_status_group = '有效订单'
+  condition_ref: glossary.terms.有效订单.condition
+  preferred_condition_ref: glossary.terms.有效订单.preferred_condition
+  source_ref: glossary.terms.有效订单
+  review_level: business
+- name: cash_pay_order
+  label: 现金支付订单
+  aliases:
+  - 现金支付
+  - 现金支付订单量
+  entity: ec_order
+  warehouse: ec
+  data_domain: trade
+  definition: 发生过现金成分支付的订单，含组合支付中的现金部分，含退款后订单。
+  condition: 'pay_time IS NOT NULL
+
+    AND coalesce(cash_pay_amt, 0) > 0
+
+    '
+  source_ref: glossary.terms.现金支付订单
+  review_level: business
+- name: after_latest_credit_apply
+  label: 自最近一次授信后
+  entity: ec_user
+  warehouse: ec
+  data_domain: user
+  definition: 订单支付时间不早于用户最近一次授信成功时间。
+  condition: to_date(pay_time) >= to_date(apply_time)
+  source_ref: glossary.terms.自最近一次授信后
+  review_level: business
+- name: current_max_member
+  label: 当前MAX会员
+  aliases:
+  - MAX会员
+  - 当前会员
+  entity: ec_user_summary
+  warehouse: ec
+  data_domain: user
+  definition: 用户当前为MAX会员或普通钻石会员有效状态。
+  condition: is_max_member = 1
+  source_ref: glossary.terms.当前MAX会员
+  review_level: business
+- name: new_max_member
+  label: 当天新开通MAX会员
+  aliases:
+  - 新开通会员
+  - 新增MAX会员
+  - 新开通MAX会员
+  entity: ec_user_summary
+  warehouse: ec
+  data_domain: user
+  definition: 用户在统计日当天新开通会员。
+  condition: is_new_max_member = 1
+  source_ref: glossary.terms.当天新开通MAX会员
+  review_level: business
+- name: active_user_summary
+  label: 当天活跃用户汇总
+  aliases:
+  - 当天活跃
+  - 日活用户汇总
+  entity: ec_user_summary
+  warehouse: ec
+  data_domain: user
+  definition: 用户汇总宽表中当天活跃标记为是。
+  condition: today_is_active = 1
+  source_ref: glossary.terms.当天活跃用户汇总
+  review_level: business
+- name: loan_mid_user
+  label: 贷中用户
+  aliases:
+  - 贷中分用户
+  - dz_score大于0用户
+  - 贷中人群
+  entity: ec_user
+  warehouse: ec
+  data_domain: user
+  definition: 有贷中分的用户，不默认要求额度有效或近30天未授信。
+  condition: dz_score > 0
+  source_ref: glossary.terms.贷中用户
+  review_level: business
+- name: tenant_yxm
+  label: 示例商城
+  aliases:
+  - YXM
+  - yangxiaomiao
+  entity: ec_order
+  warehouse: ec
+  data_domain: trade
+  definition: 电商租户示例商城。
+  condition: tenant_id = '560761'
+  source_ref: glossary.terms.示例商城
+  review_level: business
+- name: non_virtual_voucher_order
+  label: 非虚拟代金券订单
+  aliases:
+  - 排除虚拟订单
+  - 排除代金券订单
+  - 排除虚拟/代金券订单
+  entity: ec_order
+  warehouse: ec
+  data_domain: trade
+  definition: 排除 MAX 会员、虚拟、代金券类订单创建类型后的订单。
+  condition: order_create_type <> 10
+  source_ref: glossary.terms.非虚拟代金券订单
+  confirmation_questions:
+  - 确认“排除虚拟/代金券订单”当前是否沿用 order_create_type <> 10；源字段注释显示 1=代金券抵扣、2=虚拟充值、10=MAX会员订单，如业务要求同时排除虚拟/代金券，应确认是否改为 order_create_type
+    NOT IN (1,2,10)。
+  review_level: business
+- name: paid_order
+  label: 已支付订单
+  aliases:
+  - 支付订单
+  - 已支付
+  entity: ec_order
+  warehouse: ec
+  data_domain: trade
+  definition: 已发生支付时间的订单。
+  condition: pay_time IS NOT NULL
+  source_ref: glossary.terms.已支付
+  review_level: business
+- name: loan_disbursement_failed_order
+  label: 放款失败订单
+  aliases:
+  - 放款失败
+  - 放款被拒
+  - 资方放款失败
+  - 支付后放款失败
+  - 收银台资方放款失败
+  entity: ec_order_sku
+  warehouse: ec
+  data_domain: trade
+  definition: 支付后进入资方放款阶段，资方放款状态为失败的订单商品记录；不是物流拒收或用户拒收。
+  condition: consume_status = '0'
+  source_ref: glossary.terms.放款失败订单
+  review_level: business
+- name: non_cashout_order
+  label: 非套现商品订单
+  aliases:
+  - 非套现商品
+  - 非超级标品订单
+  entity: ec_order_sku
+  warehouse: ec
+  data_domain: trade
+  definition: 有效订单中购买非超级标品/非套现商品的订单。
+  condition: (is_super_sku <> 1 OR is_super_sku IS NULL)
+  source_ref: glossary.terms.非套现商品订单
+  review_level: business
+- name: effective_cart_item
+  label: 有效加购
+  aliases:
+  - 有效购物车
+  - 有效加购商品
+  entity: ec_cart
+  warehouse: ec
+  data_domain: sku
+  definition: 购物车记录当前有效，enable = 1。
+  condition: enable = 1
+  source_ref: glossary.terms.有效加购
+  review_level: business
+- name: effective_sku_browse
+  label: 有效商品浏览
+  aliases:
+  - 有效浏览
+  - 商品有效浏览
+  entity: ec_sku_browse
+  warehouse: ec
+  data_domain: sku
+  definition: 商品浏览记录有效。
+  condition: enable = '1'
+  source_ref: glossary.terms.有效商品浏览
+  review_level: business
+- name: delivered_shipping
+  label: 妥投物流
+  aliases:
+  - 已妥投
+  - 妥投订单
+  - 妥投运单
+  entity: ec_shipping
+  warehouse: ec
+  data_domain: logi
+  definition: 运单状态为已妥投，delivery_status = 3。
+  condition: delivery_status = '3'
+  source_ref: glossary.terms.妥投物流
+  review_level: business
+- name: rejected_shipping
+  label: 拒收物流
+  aliases:
+  - 物流拒收
+  - 拒收运单
+  - 拒收订单物流
+  entity: ec_shipping
+  warehouse: ec
+  data_domain: logi
+  definition: 运单配送状态或轨迹状态显示为拒收。
+  condition: delivery_status = '4' OR trace_status = '903'
+  source_ref: glossary.terms.拒收物流
+  review_level: business
+- name: successful_after_sales
+  label: 售后成功
+  aliases:
+  - 成功售后
+  - 售后处理成功
+  entity: ec_after_sales
+  warehouse: ec
+  data_domain: as
+  definition: 售后处理状态为售后成功。
+  condition: deal_status = '70'
+  source_ref: glossary.terms.售后成功
+  review_level: business
+- name: effective_comment
+  label: 有效评论
+  aliases:
+  - 有效评价
+  - 已审核通过评论
+  entity: ec_comment
+  warehouse: ec
+  data_domain: as
+  definition: 评论有效且审核通过或无需审核。
+  condition: enable = '1' AND status IN ('3', '4')
+  source_ref: glossary.terms.有效评论
+  review_level: business
+- name: used_coupon
+  label: 已使用优惠券
+  aliases:
+  - 用券
+  - 已用券
+  entity: ec_coupon
+  warehouse: ec
+  data_domain: ops
+  definition: 用户优惠券已使用。
+  condition: is_used = 1
+  source_ref: glossary.terms.已使用优惠券
+  review_level: business
+- name: attributed_order
+  label: 广告归因订单
+  aliases:
+  - 投放归因订单
+  - 广告带来订单
+  entity: ec_ad_order_attribution
+  warehouse: ec
+  data_domain: ad
+  definition: 能匹配到广告归因明细的下单订单商品记录。
+  condition: length(trim(order_sku_no)) > 0
+  source_ref: glossary.terms.广告归因订单
+  review_level: business
+- name: attributed_register
+  label: 广告归因注册
+  aliases:
+  - 投放归因注册
+  - 广告带来注册
+  entity: ec_ad_register_attribution
+  warehouse: ec
+  data_domain: ad
+  definition: 能匹配到广告归因明细的注册用户记录。
+  condition: length(trim(user_id)) > 0
+  source_ref: glossary.terms.广告归因注册
+  review_level: business
+- name: attributed_login
+  label: 广告归因登录
+  aliases:
+  - 投放归因登录
+  - 广告带来登录
+  entity: ec_ad_login_attribution
+  warehouse: ec
+  data_domain: ad
+  definition: 能匹配到广告归因明细的登录用户记录。
+  condition: length(trim(user_id)) > 0
+  source_ref: glossary.terms.广告归因登录
+  review_level: business
+- name: successful_outbound_call
+  label: 外呼接通
+  aliases:
+  - 外呼成功
+  - 接通外呼
+  entity: ec_outbound_call
+  warehouse: ec
+  data_domain: ops
+  definition: 外呼结果编码为成功。
+  condition: call_result_code = '0'
+  source_ref: glossary.terms.外呼接通
+  review_level: business
+- name: successful_sms_send
+  label: 短信发送成功
+  aliases:
+  - 成功短信
+  - 短信成功
+  entity: ec_sms
+  warehouse: ec
+  data_domain: ops
+  definition: 短信发送状态为发送成功。
+  condition: send_status = '1'
+  source_ref: glossary.terms.短信发送成功
+  review_level: business
+- name: search_recommend_click
+  label: 搜索推荐点击
+  aliases:
+  - 点击事件
+  - 搜索点击
+  - 推荐点击
+  entity: ec_search_recommend_event
+  warehouse: ec
+  data_domain: bhv
+  definition: 搜索推荐明细中的点击事件。
+  condition: event_type = '点击'
+  source_ref: glossary.terms.搜索推荐点击
+  review_level: business
+- name: search_recommend_exposure
+  label: 搜索推荐曝光
+  aliases:
+  - 曝光事件
+  - 搜索曝光
+  - 推荐曝光
+  entity: ec_search_recommend_event
+  warehouse: ec
+  data_domain: bhv
+  definition: 搜索推荐明细中的曝光事件。
+  condition: event_type = '曝光'
+  source_ref: glossary.terms.搜索推荐曝光
+  review_level: business
+- name: add_on_order_behavior
+  label: 顺手买订单行为
+  aliases:
+  - 顺手买订单
+  - 顺手买
+  entity: ec_order_behavior_attribution
+  warehouse: ec
+  data_domain: bhv
+  definition: 订单行为归因中标记为顺手买订单。
+  condition: is_add_on_order = 1
+  source_ref: glossary.terms.顺手买订单行为
+  review_level: business
+- name: sub_sku_order_behavior
+  label: 副商品订单行为
+  aliases:
+  - 副商品订单
+  - 副商品
+  entity: ec_order_behavior_attribution
+  warehouse: ec
+  data_domain: bhv
+  definition: 订单行为归因中标记为副商品。
+  condition: is_sub_sku = 1
+  source_ref: glossary.terms.副商品订单行为
+  review_level: business
+- name: non_natural_ad_funnel
+  label: 非自然量广告漏斗
+  aliases:
+  - 非自然量广告
+  - 广告投放漏斗
+  entity: ec_ad_funnel_transform
+  warehouse: ec
+  data_domain: ad
+  definition: 广告漏斗转化中排除自然量渠道后的投放渠道。
+  condition: channel_name <> '自然量'
+  source_ref: glossary.terms.非自然量广告漏斗
+  review_level: business
+- name: non_natural_ad_tracking
+  label: 非自然量广告归因
+  aliases:
+  - 非自然量归因
+  - 广告归因非自然量
+  entity: ec_ad_tracking_attribution
+  warehouse: ec
+  data_domain: ad
+  definition: 热云广告归因明细中排除自然量渠道后的归因事件。
+  condition: channel_name <> '自然量'
+  source_ref: glossary.terms.非自然量广告归因
+  review_level: business
+- name: non_natural_ad_waterfall
+  label: 非自然量广告瀑布流
+  aliases:
+  - 非自然量瀑布流
+  - 广告瀑布流投放渠道
+  entity: ec_ad_waterfall_transform
+  warehouse: ec
+  data_domain: ad
+  definition: 广告瀑布流转化汇总中排除自然量渠道后的投放转化记录。
+  condition: channel_name <> '自然量'
+  source_ref: glossary.terms.非自然量广告瀑布流
+  review_level: business
+- name: category_preference_tag
+  label: 品类偏好标签
+  aliases:
+  - 类目偏好标签
+  - 用户品类偏好
+  entity: ec_user_category_tag
+  warehouse: ec
+  data_domain: user
+  definition: 用户在某类目上的偏好加权分记录。
+  condition: total_score > 0
+  source_ref: glossary.terms.品类偏好标签
+  review_level: business
+- name: brand_preference_tag
+  label: 品牌偏好标签
+  aliases:
+  - 用户品牌偏好
+  - 品牌偏好
+  entity: ec_user_brand_tag
+  warehouse: ec
+  data_domain: user
+  definition: 用户在某品牌上的偏好加权分记录。
+  condition: total_score >= 0.3
+  source_ref: glossary.terms.品牌偏好标签
+  review_level: business
+- name: marketing_preference_tag
+  label: 营销偏好标签
+  aliases:
+  - 优惠券偏好标签
+  - 用户营销偏好
+  entity: ec_user_coupon_tag
+  warehouse: ec
+  data_domain: user
+  definition: 用户近180天优惠/营销偏好记录。
+  condition: length(trim(offline_marketing_prefer)) > 0
+  source_ref: glossary.terms.营销偏好标签
+  review_level: business
+- name: maori_tag
+  label: 毛利标签
+  aliases:
+  - 品类毛利标签
+  - 用户毛利标签
+  entity: ec_user_maori_tag
+  warehouse: ec
+  data_domain: user
+  definition: 用户在近180天有效订单中的品类毛利率区间标签。
+  condition: length(trim(category_id)) > 0
+  source_ref: glossary.terms.毛利标签
+  review_level: business
+- name: closed_customer_process
+  label: 已关闭工单
+  aliases:
+  - 关闭工单
+  - 已完结工单
+  entity: ec_customer_process
+  warehouse: ec
+  data_domain: cus
+  definition: 客服工单已关闭。
+  condition: is_closed = 1
+  source_ref: glossary.terms.已关闭工单
+  review_level: business

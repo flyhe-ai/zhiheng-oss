@@ -1,0 +1,2401 @@
+version: 2
+scenario: ecommerce_core
+label: 电商核心经营
+description: 电商核心查询场景语义包，覆盖用户、订单、商品、退款、售后和行为事件的高频指标。
+warehouse: ec
+analysis_theme: ops
+required_entities:
+- ec_user
+- ec_order
+- ec_order_sku
+- ec_sku
+- ec_supplier_merchant_mapping
+- ec_refund
+- ec_after_sales
+- ec_behavior_event
+- ec_login_event
+- ec_login_event_hourly
+- ec_ad_delivery_hourly
+- ec_ad_tracking_attribution
+- ec_ad_tracking_attribution_hourly
+- ec_ad_waterfall_transform
+- ec_sku_user_summary
+- ec_cart
+- ec_sku_browse
+- ec_shipping
+- ec_comment
+- ec_coupon
+- ec_ad_order_attribution
+- ec_ad_register_attribution
+- ec_ad_login_attribution
+- ec_outbound_call
+- ec_sms
+- ec_search_recommend_event
+- ec_user_category_tag
+- ec_user_brand_tag
+- ec_user_coupon_tag
+- ec_user_behavior_tag
+- ec_user_summary
+- ec_user_terminal_funnel
+- ec_user_maori_tag
+- ec_order_behavior_attribution
+- ec_ad_funnel_transform
+- ec_customer_process
+required_dimensions:
+- user.tenant_id
+- user.tenant_name
+- user.dz_score
+- user_summary.registered_from
+- user_summary.max_member_status
+- user_summary.max_member_type
+- user_summary.app_channel
+- user_summary.active_city
+- user_summary.active_platform
+- user_summary.pay_type_prefer
+- order.order_date
+- order.pay_time
+- order.status_group
+- order.terminal_group
+- merchant.type
+- sku.category_l1
+- sku.category_l2
+- sku.category_l3
+- sku.brand
+- sku.product_type
+- sku.super_sku_flag
+- behavior.terminal
+- login.terminal
+- login.channel_name
+- login.event
+- login.log_hour
+- user_terminal.terminal
+- user_terminal.risk_type
+- user_terminal.quota_status
+- user_terminal.customer_type
+- user_terminal.channel_type
+- cart.selected
+- cart.sku_source
+- browse.terminal
+- shipping.delivery_status
+- shipping.shipment_type
+- shipping.express_company
+- shipping.trace_status
+- after_sales.service_type
+- after_sales.deal_status
+- after_sales.apply_reason
+- comment.score
+- comment.status
+- coupon.type
+- coupon.status
+- coupon.receiver_terminal
+- ad.channel_name
+- ad.agent_name
+- ad.source_type
+- ad_register.channel_name
+- ad_register.agent_name
+- ad_register.source_type
+- ad_login.channel_name
+- ad_login.agent_name
+- ad_login.source_type
+- order_behavior.channel_type
+- order_behavior.first_visit_jump
+- order_behavior.detail_prev_page
+- order_behavior.add_on_flag
+- ad_funnel.channel_name
+- ad_funnel.one_media_id
+- ad_funnel.two_media_name
+- ad_funnel.three_media_name
+- ad_delivery.channel_name
+- ad_delivery.report_hour
+- ad_delivery.two_media_name
+- ad_tracking.channel_name
+- ad_tracking.event_name
+- ad_tracking.source_type
+- ad_waterfall.channel_name
+- ad_waterfall.two_media_name
+- ad_waterfall.three_media_name
+- sku_user_summary.category_l1
+- sku_user_summary.brand_name
+- outbound.platform_name
+- outbound.send_status
+- outbound.call_result_code
+- sms.type
+- sms.platform_name
+- sms.send_status
+- search.channel_type
+- search.event_type
+- search.terminal
+- user_category_tag.type
+- user_category_tag.category_name
+- user_brand_tag.brand_name
+- user_coupon_tag.marketing_prefer
+- user_behavior_tag.login_pay_interval
+- user_behavior_tag.repurchase_cycle
+- user_maori_tag.type
+- user_maori_tag.category_name
+- user_maori_tag.min_maori_rate
+- user_maori_tag.max_maori_rate
+- customer_process.state
+- customer_process.feedback_source
+- customer_process.question_cat_l1
+- customer_process.request_l1
+required_concepts:
+- valid_order
+- tenant_yxm
+- paid_order
+- cash_pay_order
+- current_max_member
+- new_max_member
+- active_user_summary
+- non_virtual_voucher_order
+- non_cashout_order
+- loan_mid_user
+- effective_cart_item
+- effective_sku_browse
+- delivered_shipping
+- rejected_shipping
+- successful_after_sales
+- effective_comment
+- used_coupon
+- attributed_order
+- attributed_register
+- attributed_login
+- successful_outbound_call
+- successful_sms_send
+- search_recommend_click
+- search_recommend_exposure
+- add_on_order_behavior
+- sub_sku_order_behavior
+- non_natural_ad_funnel
+- non_natural_ad_tracking
+- non_natural_ad_waterfall
+- category_preference_tag
+- brand_preference_tag
+- marketing_preference_tag
+- maori_tag
+- closed_customer_process
+metrics:
+- name: ec_all_order_cnt
+  label: 电商订单量
+  aliases:
+  - 订单量
+  - 所有订单量
+  - 全部订单量
+  entity: ec_order
+  grain: day
+  aggregation: count_distinct
+  measure: new_order_no
+  filters:
+  - condition: order_status <> 51
+  time_semantics:
+    event_time: order_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: trade
+  source_ref: glossary.metrics.订单量
+  physical_preferred:
+    table: dwd_ec.dwd_trade_df_order_detail
+    field: new_order_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_valid_order_cnt
+  label: 电商有效订单量
+  aliases:
+  - 有效订单量
+  - 有效单量
+  - 有效订单数量
+  entity: ec_order
+  grain: day
+  aggregation: count_distinct
+  measure: new_order_no
+  filters:
+  - concept: valid_order
+  - concept: non_virtual_voucher_order
+  time_semantics:
+    event_time: pay_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: trade
+  source_ref: glossary.metrics.有效订单量
+  physical_preferred:
+    table: dwd_ec.dwd_trade_df_order_detail
+    field: new_order_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_gmv
+  label: 电商GMV
+  aliases:
+  - GMV
+  - 成交金额
+  entity: ec_order_sku
+  grain: day
+  aggregation: sum
+  measure: order_amt
+  filters:
+  - concept: non_virtual_voucher_order
+  time_semantics:
+    event_time: order_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: trade
+  source_ref: glossary.metrics.GMV
+  physical_preferred:
+    table: dws_ec.dws_trade_order_detail
+    field: order_amt
+    partition_col: data_dt
+  verification:
+    source_sql: ec_gmv.sql
+    status: demo_unverified
+  review_level: business
+- name: ec_valid_order_amt
+  label: 有效订单金额
+  aliases:
+  - 有效订单成交金额
+  - 有效订单GMV
+  entity: ec_order
+  grain: day
+  aggregation: sum
+  measure: order_amt
+  filters:
+  - concept: valid_order
+  - concept: non_virtual_voucher_order
+  - condition: order_status <> 51
+  time_semantics:
+    event_time: pay_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: trade
+  source_ref: glossary.metrics.有效订单金额
+  physical_preferred:
+    table: dws_ec.dws_trade_order_detail
+    field: order_amt
+    partition_col: data_dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_valid_order_margin_amt
+  label: 有效订单毛利额
+  aliases:
+  - 毛利额
+  - 有效订单毛利
+  entity: ec_order
+  grain: day
+  aggregation: sum
+  measure: order_amt - COALESCE(cost_order_pop_amt, cost_order_amt, 0)
+  filters:
+  - concept: valid_order
+  - concept: non_virtual_voucher_order
+  - condition: order_status <> 51
+  time_semantics:
+    event_time: pay_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: trade
+  source_ref: glossary.metrics.有效订单毛利额
+  physical_preferred:
+    table: dws_ec.dws_trade_order_detail
+    field: order_amt
+    partition_col: data_dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_valid_order_margin_rate
+  label: 有效订单毛利率
+  aliases:
+  - 毛利率
+  - 订单毛利率
+  - 示例商城毛利率
+  entity: ec_order
+  grain: day
+  aggregation: ratio
+  measure: ec_valid_order_margin_amt / ec_valid_order_amt
+  filters:
+  - concept: valid_order
+  - concept: non_virtual_voucher_order
+  numerator_metric: ec_valid_order_margin_amt
+  denominator_metric: ec_valid_order_amt
+  time_semantics:
+    event_time: pay_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: trade
+  source_ref: glossary.metrics.有效订单毛利率
+  physical_preferred:
+    table: dws_ec.dws_trade_order_detail
+    field: order_amt
+    partition_col: data_dt
+  verification:
+    source_sql: margin_demo.sql
+    status: demo_unverified
+  review_level: business
+- name: ec_cash_pay_order_cnt
+  label: 现金支付订单量
+  aliases:
+  - 现金支付订单
+  - 现金订单量
+  entity: ec_order
+  grain: day
+  aggregation: count_distinct
+  measure: new_order_no
+  filters:
+  - concept: cash_pay_order
+  - concept: non_virtual_voucher_order
+  time_semantics:
+    event_time: pay_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: trade
+  source_ref: glossary.metrics.现金支付订单量
+  physical_preferred:
+    table: dwd_ec.dwd_trade_df_order_detail
+    field: new_order_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_refund_order_cnt
+  label: 退款订单量
+  aliases:
+  - 退款成功订单量
+  - 退款单量
+  - 退款成功订单数
+  entity: ec_refund
+  grain: day
+  aggregation: count_distinct
+  measure: order_no
+  filters:
+  - condition: refund_status = '1'
+  - condition: enable = '1'
+  time_semantics:
+    event_time: refund_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: trade
+  source_ref: glossary.metrics.退款订单量
+  physical_preferred:
+    table: dwd_ec.dwd_trade_df_refund_flow_record
+    field: order_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: data
+- name: ec_active_user_cnt
+  label: 电商活跃用户数
+  aliases:
+  - 活跃用户数
+  - 活跃UV
+  entity: ec_behavior_event
+  grain: day
+  aggregation: count_distinct
+  measure: uuid
+  filters:
+  - condition: length(trim(uuid)) > 0
+  time_semantics:
+    event_time: log_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: user
+  source_data_domain: bhv
+  source_ref: glossary.metrics.活跃用户数
+  physical_preferred:
+    table: dwd_ec.dwd_bhv_di_data_tracking_events
+    field: uuid
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: data
+- name: ec_sku_valid_sale_cnt
+  label: SKU有效销量
+  aliases:
+  - 有效销量
+  - SKU销量
+  entity: ec_order_sku
+  grain: sku_day
+  aggregation: sum
+  measure: product_cnt
+  filters:
+  - concept: valid_order
+  time_semantics:
+    event_time: pay_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: sku
+  source_ref: glossary.metrics.SKU有效销量
+  physical_preferred:
+    table: dws_ec.dws_trade_order_detail
+    field: product_cnt
+    partition_col: data_dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_cart_sku_item_cnt
+  label: 加购商品件数
+  aliases:
+  - 加购件数
+  - 购物车商品件数
+  entity: ec_cart
+  grain: day
+  aggregation: sum
+  measure: sku_num
+  filters:
+  - concept: effective_cart_item
+  time_semantics:
+    event_time: join_cart_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: sku
+  source_ref: glossary.metrics.加购商品件数
+  physical_preferred:
+    table: dwd_ec.dwd_sku_df_user_shop_cart
+    field: sku_num
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_cart_user_cnt
+  label: 加购用户数
+  aliases:
+  - 购物车用户数
+  - 加购人数
+  entity: ec_cart
+  grain: day
+  aggregation: count_distinct
+  measure: user_id
+  filters:
+  - concept: effective_cart_item
+  time_semantics:
+    event_time: join_cart_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: user
+  source_data_domain: sku
+  source_ref: glossary.metrics.加购用户数
+  physical_preferred:
+    table: dwd_ec.dwd_sku_df_user_shop_cart
+    field: user_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_sku_browse_pv
+  label: 商品浏览PV
+  aliases:
+  - 浏览PV
+  - 商品浏览次数
+  entity: ec_sku_browse
+  grain: day
+  aggregation: sum
+  measure: pv
+  filters:
+  - concept: effective_sku_browse
+  time_semantics:
+    event_time: browse_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: sku
+  source_ref: glossary.metrics.商品浏览PV
+  physical_preferred:
+    table: dwd_ec.dwd_sku_df_user_browse_info
+    field: pv
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_sku_browse_user_cnt
+  label: 浏览用户数
+  aliases:
+  - 商品浏览用户数
+  - 浏览UV
+  entity: ec_sku_browse
+  grain: day
+  aggregation: count_distinct
+  measure: user_id
+  filters:
+  - concept: effective_sku_browse
+  time_semantics:
+    event_time: browse_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: user
+  source_data_domain: sku
+  source_ref: glossary.metrics.浏览用户数
+  physical_preferred:
+    table: dwd_ec.dwd_sku_df_user_browse_info
+    field: user_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_delivered_shipping_cnt
+  label: 妥投运单量
+  aliases:
+  - 妥投物流量
+  - 已妥投运单量
+  entity: ec_shipping
+  grain: day
+  aggregation: count_distinct
+  measure: delivery_no
+  filters:
+  - concept: delivered_shipping
+  time_semantics:
+    event_time: shipped_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: logi
+  source_ref: glossary.metrics.妥投运单量
+  physical_preferred:
+    table: dwd_ec.dwd_logi_df_order_shipping_detail
+    field: delivery_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_comment_cnt
+  label: 评论数
+  aliases:
+  - 商品评论数
+  - 评价数
+  entity: ec_comment
+  grain: day
+  aggregation: count_distinct
+  measure: comment_id
+  filters:
+  - concept: effective_comment
+  time_semantics:
+    event_time: comment_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: as
+  source_ref: glossary.metrics.评论数
+  physical_preferred:
+    table: dwd_ec.dwd_as_df_order_comment_info
+    field: comment_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_avg_comment_score
+  label: 平均评分
+  aliases:
+  - 商品平均评分
+  - 平均商品评分
+  entity: ec_comment
+  grain: day
+  aggregation: avg
+  measure: score
+  filters:
+  - concept: effective_comment
+  time_semantics:
+    event_time: comment_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: as
+  source_ref: glossary.metrics.平均评分
+  physical_preferred:
+    table: dwd_ec.dwd_as_df_order_comment_info
+    field: score
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_coupon_receive_cnt
+  label: 领券数
+  aliases:
+  - 优惠券领取数
+  - 领取优惠券数
+  entity: ec_coupon
+  grain: day
+  aggregation: count_distinct
+  measure: coupon_unique_id
+  filters:
+  - condition: length(trim(coupon_unique_id)) > 0
+  time_semantics:
+    event_time: receiver_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ops
+  source_ref: glossary.metrics.领券数
+  physical_preferred:
+    table: dws_ec.dws_ops_df_coupon_transform_info
+    field: coupon_unique_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_coupon_used_cnt
+  label: 用券数
+  aliases:
+  - 优惠券使用数
+  - 已使用优惠券数
+  entity: ec_coupon
+  grain: day
+  aggregation: count_distinct
+  measure: coupon_unique_id
+  filters:
+  - concept: used_coupon
+  time_semantics:
+    event_time: used_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ops
+  source_ref: glossary.metrics.用券数
+  physical_preferred:
+    table: dws_ec.dws_ops_df_coupon_transform_info
+    field: coupon_unique_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_attributed_order_cnt
+  label: 广告归因订单量
+  aliases:
+  - 投放归因订单量
+  - 广告带来订单量
+  entity: ec_ad_order_attribution
+  grain: day
+  aggregation: count_distinct
+  measure: order_no
+  filters:
+  - concept: attributed_order
+  time_semantics:
+    event_time: order_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告归因订单量
+  physical_preferred:
+    table: dws_ec.dws_ad_df_user_order_attribution
+    field: order_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_attributed_gmv
+  label: 广告归因GMV
+  aliases:
+  - 投放归因GMV
+  - 广告带来GMV
+  entity: ec_ad_order_attribution
+  grain: day
+  aggregation: sum
+  measure: order_amt
+  filters:
+  - concept: attributed_order
+  time_semantics:
+    event_time: order_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告归因GMV
+  physical_preferred:
+    table: dws_ec.dws_ad_df_user_order_attribution
+    field: order_amt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_attributed_register_user_cnt
+  label: 广告归因注册用户数
+  aliases:
+  - 注册归因用户数
+  - 投放注册用户数
+  - 广告带来注册用户数
+  - 广告归因注册人数
+  - 归因注册人数
+  entity: ec_ad_register_attribution
+  grain: day
+  aggregation: count_distinct
+  measure: user_id
+  filters:
+  - concept: attributed_register
+  time_semantics:
+    event_time: register_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告归因注册用户数
+  physical_preferred:
+    table: dws_ec.dws_ad_di_user_register_attribution
+    field: user_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_attributed_login_user_cnt
+  label: 广告归因登录用户数
+  aliases:
+  - 登录归因用户数
+  - 投放登录用户数
+  - 广告带来登录用户数
+  entity: ec_ad_login_attribution
+  grain: day
+  aggregation: count_distinct
+  measure: user_id
+  filters:
+  - concept: attributed_login
+  time_semantics:
+    event_time: login_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告归因登录用户数
+  physical_preferred:
+    table: dws_ec.dws_ad_di_user_login_attribution
+    field: user_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_login_user_cnt
+  label: 登录用户数
+  aliases:
+  - 活跃登录用户数
+  - 登录UV
+  - 登录去重用户数
+  entity: ec_login_event
+  grain: day
+  aggregation: count_distinct
+  measure: uuid
+  filters:
+  - condition: is_login_id = 'true'
+  time_semantics:
+    event_time: log_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: bhv
+  source_ref: glossary.metrics.登录用户数
+  physical_preferred:
+    table: dwd_ec.dwd_bhv_di_uuid_login_data
+    field: uuid
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_login_event_cnt
+  label: 登录事件数
+  aliases:
+  - 登录次数
+  - 登录事件量
+  - 登录PV
+  entity: ec_login_event
+  grain: day
+  aggregation: count
+  measure: '1'
+  filters:
+  - condition: is_login_id = 'true'
+  time_semantics:
+    event_time: log_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: bhv
+  source_ref: glossary.metrics.登录事件数
+  physical_preferred:
+    table: dwd_ec.dwd_bhv_di_uuid_login_data
+    field: event
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_outbound_call_cnt
+  label: 外呼记录数
+  aliases:
+  - 外呼量
+  - 外呼次数
+  entity: ec_outbound_call
+  grain: day
+  aggregation: count_distinct
+  measure: call_id
+  filters:
+  - condition: length(trim(call_id)) > 0
+  time_semantics:
+    event_time: send_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ops
+  source_ref: glossary.metrics.外呼记录数
+  physical_preferred:
+    table: dws_ec.dws_opt_df_outbound_call
+    field: call_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_successful_outbound_call_cnt
+  label: 外呼接通数
+  aliases:
+  - 外呼成功数
+  - 接通外呼数
+  entity: ec_outbound_call
+  grain: day
+  aggregation: count_distinct
+  measure: call_id
+  filters:
+  - concept: successful_outbound_call
+  time_semantics:
+    event_time: call_answer_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ops
+  source_ref: glossary.metrics.外呼接通数
+  physical_preferred:
+    table: dws_ec.dws_opt_df_outbound_call
+    field: call_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_sms_send_cnt
+  label: 短信发送数
+  aliases:
+  - 短信量
+  - 发送短信数
+  entity: ec_sms
+  grain: day
+  aggregation: count_distinct
+  measure: sms_id
+  filters:
+  - condition: length(trim(sms_id)) > 0
+  time_semantics:
+    event_time: send_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ops
+  source_ref: glossary.metrics.短信发送数
+  physical_preferred:
+    table: dws_ec.dws_opt_df_sms_info
+    field: sms_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_successful_sms_send_cnt
+  label: 短信发送成功数
+  aliases:
+  - 短信成功数
+  - 成功短信数
+  entity: ec_sms
+  grain: day
+  aggregation: count_distinct
+  measure: sms_id
+  filters:
+  - concept: successful_sms_send
+  time_semantics:
+    event_time: send_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ops
+  source_ref: glossary.metrics.短信发送成功数
+  physical_preferred:
+    table: dws_ec.dws_opt_df_sms_info
+    field: sms_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_search_recommend_event_cnt
+  label: 搜索推荐事件数
+  aliases:
+  - 搜索推荐请求明细数
+  - 搜索推荐明细数
+  entity: ec_search_recommend_event
+  grain: day
+  aggregation: count
+  measure: '1'
+  filters:
+  - condition: length(trim(sku_no)) > 0
+  time_semantics:
+    event_time: dt
+    window: partition_day
+  warehouse: ec
+  layer: ads
+  analysis_theme: ops
+  source_data_domain: bhv
+  source_ref: glossary.metrics.搜索推荐事件数
+  physical_preferred:
+    table: ads_ec.ads_search_recommend_request_detail
+    field: '*'
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_search_recommend_click_cnt
+  label: 搜索推荐点击数
+  aliases:
+  - 搜索点击数
+  - 推荐点击数
+  entity: ec_search_recommend_event
+  grain: day
+  aggregation: count
+  measure: '1'
+  filters:
+  - concept: search_recommend_click
+  time_semantics:
+    event_time: dt
+    window: partition_day
+  warehouse: ec
+  layer: ads
+  analysis_theme: ops
+  source_data_domain: bhv
+  source_ref: glossary.metrics.搜索推荐点击数
+  physical_preferred:
+    table: ads_ec.ads_search_recommend_request_detail
+    field: '*'
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_search_recommend_exposure_cnt
+  label: 搜索推荐曝光数
+  aliases:
+  - 搜索曝光数
+  - 推荐曝光数
+  entity: ec_search_recommend_event
+  grain: day
+  aggregation: count
+  measure: '1'
+  filters:
+  - concept: search_recommend_exposure
+  time_semantics:
+    event_time: dt
+    window: partition_day
+  warehouse: ec
+  layer: ads
+  analysis_theme: ops
+  source_data_domain: bhv
+  source_ref: glossary.metrics.搜索推荐曝光数
+  physical_preferred:
+    table: ads_ec.ads_search_recommend_request_detail
+    field: '*'
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_category_preference_user_cnt
+  label: 品类偏好用户数
+  aliases:
+  - 类目偏好用户数
+  - 用户品类偏好数
+  entity: ec_user_category_tag
+  grain: day
+  aggregation: count_distinct
+  measure: user_id
+  filters:
+  - concept: category_preference_tag
+  time_semantics:
+    event_time: dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.品类偏好用户数
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_category_tag
+    field: user_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_brand_preference_user_cnt
+  label: 品牌偏好用户数
+  aliases:
+  - 用户品牌偏好数
+  - 品牌偏好人数
+  entity: ec_user_brand_tag
+  grain: day
+  aggregation: count_distinct
+  measure: user_id
+  filters:
+  - concept: brand_preference_tag
+  time_semantics:
+    event_time: dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.品牌偏好用户数
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_brand_tag
+    field: user_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_marketing_preference_user_cnt
+  label: 营销偏好用户数
+  aliases:
+  - 优惠券偏好用户数
+  - 用户营销偏好数
+  entity: ec_user_coupon_tag
+  grain: day
+  aggregation: count_distinct
+  measure: user_id
+  filters:
+  - concept: marketing_preference_tag
+  time_semantics:
+    event_time: dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.营销偏好用户数
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_coupon_tag
+    field: user_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_avg_category_preference_score
+  label: 平均品类偏好分
+  aliases:
+  - 类目偏好平均分
+  - 品类偏好平均分
+  entity: ec_user_category_tag
+  grain: day
+  aggregation: avg
+  measure: total_score
+  filters:
+  - concept: category_preference_tag
+  time_semantics:
+    event_time: dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.平均品类偏好分
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_category_tag
+    field: total_score
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_after_sales_order_cnt
+  label: 售后单量
+  aliases:
+  - 售后订单量
+  - 售后申请单量
+  entity: ec_after_sales
+  grain: day
+  aggregation: count_distinct
+  measure: order_no
+  filters:
+  - condition: length(trim(order_no)) > 0
+  time_semantics:
+    event_time: after_service_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: as
+  source_ref: glossary.metrics.售后单量
+  physical_preferred:
+    table: dwd_ec.dwd_as_df_order_after_sales_detail
+    field: order_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_successful_after_sales_cnt
+  label: 售后成功单量
+  aliases:
+  - 成功售后单量
+  - 售后处理成功单量
+  entity: ec_after_sales
+  grain: day
+  aggregation: count_distinct
+  measure: order_no
+  filters:
+  - concept: successful_after_sales
+  time_semantics:
+    event_time: approval_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: as
+  source_ref: glossary.metrics.售后成功单量
+  physical_preferred:
+    table: dwd_ec.dwd_as_df_order_after_sales_detail
+    field: order_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_after_sales_refund_amt
+  label: 售后退款金额
+  aliases:
+  - 售后实际退款金额
+  - 实际退款金额
+  entity: ec_after_sales
+  grain: day
+  aggregation: sum
+  measure: real_refund_amount
+  filters:
+  - concept: successful_after_sales
+  time_semantics:
+    event_time: approval_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: as
+  source_ref: glossary.metrics.售后退款金额
+  physical_preferred:
+    table: dwd_ec.dwd_as_df_order_after_sales_detail
+    field: real_refund_amount
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_shipping_waybill_cnt
+  label: 物流运单量
+  aliases:
+  - 运单量
+  - 物流单量
+  entity: ec_shipping
+  grain: day
+  aggregation: count_distinct
+  measure: delivery_no
+  filters:
+  - condition: length(trim(delivery_no)) > 0
+  time_semantics:
+    event_time: created_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: logi
+  source_ref: glossary.metrics.物流运单量
+  physical_preferred:
+    table: dwd_ec.dwd_logi_df_order_shipping_detail
+    field: delivery_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_rejected_shipping_cnt
+  label: 拒收运单量
+  aliases:
+  - 物流拒收运单量
+  - 拒收物流量
+  entity: ec_shipping
+  grain: day
+  aggregation: count_distinct
+  measure: delivery_no
+  filters:
+  - concept: rejected_shipping
+  time_semantics:
+    event_time: rejection_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: logi
+  source_ref: glossary.metrics.拒收运单量
+  physical_preferred:
+    table: dwd_ec.dwd_logi_df_order_shipping_detail
+    field: delivery_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_maori_tag_user_cnt
+  label: 毛利标签用户数
+  aliases:
+  - 品类毛利标签用户数
+  - 用户毛利标签数
+  entity: ec_user_maori_tag
+  grain: day
+  aggregation: count_distinct
+  measure: user_id
+  filters:
+  - concept: maori_tag
+  time_semantics:
+    event_time: dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.毛利标签用户数
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_maori_tag
+    field: user_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_search_recommend_ctr
+  label: 搜索推荐点击率
+  aliases:
+  - 搜索推荐CTR
+  - 搜索推荐点击曝光比
+  - 搜索推荐场景
+  entity: ec_search_recommend_event
+  grain: day
+  aggregation: ratio
+  measure: ec_search_recommend_click_cnt / ec_search_recommend_exposure_cnt
+  filters:
+  - concept: search_recommend_click
+  - concept: search_recommend_exposure
+  numerator_metric: ec_search_recommend_click_cnt
+  denominator_metric: ec_search_recommend_exposure_cnt
+  time_semantics:
+    event_time: dt
+    window: partition_day
+  warehouse: ec
+  layer: ads
+  analysis_theme: ops
+  source_data_domain: bhv
+  source_ref: glossary.metrics.搜索推荐点击率
+  physical_preferred:
+    table: ads_ec.ads_search_recommend_request_detail
+    field: event_type
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_coupon_use_rate
+  label: 优惠券使用率
+  aliases:
+  - 用券率
+  - 优惠券核销率
+  entity: ec_coupon
+  grain: day
+  aggregation: ratio
+  measure: ec_coupon_used_cnt / ec_coupon_receive_cnt
+  filters:
+  - concept: used_coupon
+  numerator_metric: ec_coupon_used_cnt
+  denominator_metric: ec_coupon_receive_cnt
+  time_semantics:
+    event_time: receiver_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ops
+  source_ref: glossary.metrics.优惠券使用率
+  physical_preferred:
+    table: dws_ec.dws_ops_df_coupon_transform_info
+    field: is_used
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_outbound_connect_rate
+  label: 外呼接通率
+  aliases:
+  - 外呼成功率
+  - 接通率
+  entity: ec_outbound_call
+  grain: day
+  aggregation: ratio
+  measure: ec_successful_outbound_call_cnt / ec_outbound_call_cnt
+  filters:
+  - concept: successful_outbound_call
+  numerator_metric: ec_successful_outbound_call_cnt
+  denominator_metric: ec_outbound_call_cnt
+  time_semantics:
+    event_time: send_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ops
+  source_ref: glossary.metrics.外呼接通率
+  physical_preferred:
+    table: dws_ec.dws_opt_df_outbound_call
+    field: call_result_code
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_sms_success_rate
+  label: 短信发送成功率
+  aliases:
+  - 短信成功率
+  - 短信发送达成率
+  entity: ec_sms
+  grain: day
+  aggregation: ratio
+  measure: ec_successful_sms_send_cnt / ec_sms_send_cnt
+  filters:
+  - concept: successful_sms_send
+  numerator_metric: ec_successful_sms_send_cnt
+  denominator_metric: ec_sms_send_cnt
+  time_semantics:
+    event_time: send_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ops
+  source_ref: glossary.metrics.短信发送成功率
+  physical_preferred:
+    table: dws_ec.dws_opt_df_sms_info
+    field: send_status
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_registered_user_cnt
+  label: 注册用户数
+  aliases:
+  - 用户注册数
+  - 注册人数
+  - 注册
+  - 注册用户
+  - 注册成功用户
+  - 注册成功人数
+  - 注册成功去重人数
+  entity: ec_user_summary
+  grain: day
+  aggregation: count_distinct
+  measure: user_id
+  filters:
+  - condition: length(trim(user_id)) > 0
+  time_semantics:
+    event_time: created_at
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.注册用户数
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_summary
+    field: user_id
+    partition_col: data_dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_max_member_user_cnt
+  label: MAX会员用户数
+  aliases:
+  - 会员用户数
+  - 当前会员用户数
+  entity: ec_user_summary
+  grain: day
+  aggregation: count_distinct
+  measure: user_id
+  filters:
+  - concept: current_max_member
+  time_semantics:
+    event_time: data_dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.MAX会员用户数
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_summary
+    field: user_id
+    partition_col: data_dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_new_max_member_user_cnt
+  label: 新开通MAX会员用户数
+  aliases:
+  - 新开通会员用户数
+  - 新增MAX会员用户数
+  entity: ec_user_summary
+  grain: day
+  aggregation: count_distinct
+  measure: user_id
+  filters:
+  - concept: new_max_member
+  time_semantics:
+    event_time: data_dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.新开通MAX会员用户数
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_summary
+    field: user_id
+    partition_col: data_dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_summary_active_user_cnt
+  label: 用户汇总活跃用户数
+  aliases:
+  - 汇总活跃用户数
+  - 当天活跃用户汇总数
+  entity: ec_user_summary
+  grain: day
+  aggregation: count_distinct
+  measure: user_id
+  filters:
+  - concept: active_user_summary
+  time_semantics:
+    event_time: data_dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.用户汇总活跃用户数
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_summary
+    field: user_id
+    partition_col: data_dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_today_view_sku_cnt
+  label: 当天浏览SKU次数
+  aliases:
+  - 今日浏览SKU次数
+  - 当天商品浏览次数汇总
+  entity: ec_user_summary
+  grain: day
+  aggregation: sum
+  measure: today_view_sku_cnt
+  filters:
+  - condition: length(trim(user_id)) > 0
+  time_semantics:
+    event_time: data_dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.当天浏览SKU次数
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_summary
+    field: today_view_sku_cnt
+    partition_col: data_dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_30d_active_pv
+  label: 近30天活跃频次
+  aliases:
+  - 30天活跃频次
+  - 近30天活跃PV
+  entity: ec_user_summary
+  grain: day
+  aggregation: sum
+  measure: activity_pv_last30d
+  filters:
+  - condition: length(trim(user_id)) > 0
+  time_semantics:
+    event_time: data_dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.近30天活跃频次
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_summary
+    field: activity_pv_last30d
+    partition_col: data_dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_180d_pay_amt
+  label: 近180天支付金额
+  aliases:
+  - 180天支付金额
+  - 近180天累计支付金额
+  entity: ec_user_summary
+  grain: day
+  aggregation: sum
+  measure: acc_order_pay_amount_last180d
+  filters:
+  - condition: length(trim(user_id)) > 0
+  time_semantics:
+    event_time: data_dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.近180天支付金额
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_summary
+    field: acc_order_pay_amount_last180d
+    partition_col: data_dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_avg_order_value_prefer
+  label: 近180天客单价
+  aliases:
+  - 客单价偏好
+  - 用户客单价
+  entity: ec_user_summary
+  grain: day
+  aggregation: avg
+  measure: offline_average_order_value_prefer
+  filters:
+  - condition: length(trim(user_id)) > 0
+  time_semantics:
+    event_time: data_dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.近180天客单价
+  physical_preferred:
+    table: dws_ec.dws_user_df_user_summary
+    field: offline_average_order_value_prefer
+    partition_col: data_dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_terminal_site_pv
+  label: 终端到站访问量
+  aliases:
+  - 到站PV
+  - 终端访问PV
+  entity: ec_user_terminal_funnel
+  grain: user_terminal_day
+  aggregation: sum
+  measure: full_site_cnt
+  filters:
+  - condition: length(trim(user_id)) > 0
+  time_semantics:
+    event_time: dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.终端到站访问量
+  physical_preferred:
+    table: dws_ec.dws_user_di_user_terminal
+    field: full_site_cnt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_terminal_pay_success_order_cnt
+  label: 终端支付成功订单量
+  aliases:
+  - 终端支付订单量
+  - 终端支付成功订单数
+  entity: ec_user_terminal_funnel
+  grain: user_terminal_day
+  aggregation: sum
+  measure: full_pay_succeed_order_cnt
+  filters:
+  - condition: length(trim(user_id)) > 0
+  time_semantics:
+    event_time: dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.终端支付成功订单量
+  physical_preferred:
+    table: dws_ec.dws_user_di_user_terminal
+    field: full_pay_succeed_order_cnt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_terminal_pay_success_gmv
+  label: 终端支付成功GMV
+  aliases:
+  - 终端支付GMV
+  - 终端支付成功金额
+  entity: ec_user_terminal_funnel
+  grain: user_terminal_day
+  aggregation: sum
+  measure: full_pay_succeed_order_amt
+  filters:
+  - condition: length(trim(user_id)) > 0
+  time_semantics:
+    event_time: dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.终端支付成功GMV
+  physical_preferred:
+    table: dws_ec.dws_user_di_user_terminal
+    field: full_pay_succeed_order_amt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_terminal_valid_order_cnt
+  label: 终端有效订单量
+  aliases:
+  - 终端有效订单数
+  - 终端有效单量
+  entity: ec_user_terminal_funnel
+  grain: user_terminal_day
+  aggregation: sum
+  measure: full_valid_order_cnt
+  filters:
+  - condition: length(trim(user_id)) > 0
+  time_semantics:
+    event_time: dt
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: user
+  source_data_domain: user
+  source_ref: glossary.metrics.终端有效订单量
+  physical_preferred:
+    table: dws_ec.dws_user_di_user_terminal
+    field: full_valid_order_cnt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_order_behavior_sku_cnt
+  label: 订单行为归因SKU数
+  aliases:
+  - 行为归因订单商品数
+  - 订单归因SKU数
+  entity: ec_order_behavior_attribution
+  grain: order_sku_day
+  aggregation: count_distinct
+  measure: order_sku_no
+  filters:
+  - condition: length(trim(order_sku_no)) > 0
+  time_semantics:
+    event_time: order_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: bhv
+  source_ref: glossary.metrics.订单行为归因SKU数
+  physical_preferred:
+    table: dws_ec.dws_bhv_di_order_behavior_info
+    field: order_sku_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_search_attributed_order_sku_cnt
+  label: 搜索归因订单SKU数
+  aliases:
+  - 搜索带来订单商品数
+  - 搜索归因SKU数
+  entity: ec_order_behavior_attribution
+  grain: order_sku_day
+  aggregation: count_distinct
+  measure: order_sku_no
+  filters:
+  - condition: channel_type = '搜索'
+  time_semantics:
+    event_time: order_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: bhv
+  source_ref: glossary.metrics.搜索归因订单SKU数
+  physical_preferred:
+    table: dws_ec.dws_bhv_di_order_behavior_info
+    field: order_sku_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_recommend_attributed_order_sku_cnt
+  label: 推荐归因订单SKU数
+  aliases:
+  - 推荐带来订单商品数
+  - 推荐归因SKU数
+  entity: ec_order_behavior_attribution
+  grain: order_sku_day
+  aggregation: count_distinct
+  measure: order_sku_no
+  filters:
+  - condition: channel_type = '推荐'
+  time_semantics:
+    event_time: order_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: bhv
+  source_ref: glossary.metrics.推荐归因订单SKU数
+  physical_preferred:
+    table: dws_ec.dws_bhv_di_order_behavior_info
+    field: order_sku_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_add_on_order_sku_cnt
+  label: 顺手买订单SKU数
+  aliases:
+  - 顺手买商品数
+  - 顺手买订单商品数
+  entity: ec_order_behavior_attribution
+  grain: order_sku_day
+  aggregation: count_distinct
+  measure: order_sku_no
+  filters:
+  - concept: add_on_order_behavior
+  time_semantics:
+    event_time: order_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: bhv
+  source_ref: glossary.metrics.顺手买订单SKU数
+  physical_preferred:
+    table: dws_ec.dws_bhv_di_order_behavior_info
+    field: order_sku_no
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_funnel_install_cnt
+  label: 广告漏斗安装用户数
+  aliases:
+  - 广告安装用户数
+  - 投放安装用户数
+  entity: ec_ad_funnel_transform
+  grain: ad_channel_media_day
+  aggregation: sum
+  measure: install_cnt
+  filters:
+  - concept: non_natural_ad_funnel
+  time_semantics:
+    event_time: report_date
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告漏斗安装用户数
+  physical_preferred:
+    table: dws_ec.dws_ad_df_ad_funnel_transform_data
+    field: install_cnt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_funnel_register_user_cnt
+  label: 广告漏斗注册用户数
+  aliases:
+  - 广告漏斗注册数
+  - 投放注册用户数
+  entity: ec_ad_funnel_transform
+  grain: ad_channel_media_day
+  aggregation: sum
+  measure: register_user_cnt
+  filters:
+  - concept: non_natural_ad_funnel
+  time_semantics:
+    event_time: report_date
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告漏斗注册用户数
+  physical_preferred:
+    table: dws_ec.dws_ad_df_ad_funnel_transform_data
+    field: register_user_cnt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_funnel_pay_user_cnt
+  label: 广告漏斗支付用户数
+  aliases:
+  - 广告支付用户数
+  - 投放支付用户数
+  entity: ec_ad_funnel_transform
+  grain: ad_channel_media_day
+  aggregation: sum
+  measure: pay_user_cnt
+  filters:
+  - concept: non_natural_ad_funnel
+  time_semantics:
+    event_time: report_date
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告漏斗支付用户数
+  physical_preferred:
+    table: dws_ec.dws_ad_df_ad_funnel_transform_data
+    field: pay_user_cnt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_funnel_pay_amt
+  label: 广告漏斗支付金额
+  aliases:
+  - 广告支付金额
+  - 投放支付金额
+  entity: ec_ad_funnel_transform
+  grain: ad_channel_media_day
+  aggregation: sum
+  measure: pay_amt
+  filters:
+  - concept: non_natural_ad_funnel
+  time_semantics:
+    event_time: report_date
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告漏斗支付金额
+  physical_preferred:
+    table: dws_ec.dws_ad_df_ad_funnel_transform_data
+    field: pay_amt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_funnel_t30_pay_amt
+  label: 广告漏斗T30支付金额
+  aliases:
+  - T30支付金额
+  - 投放T30支付金额
+  entity: ec_ad_funnel_transform
+  grain: ad_channel_media_day
+  aggregation: sum
+  measure: t30_pay_amt
+  filters:
+  - concept: non_natural_ad_funnel
+  time_semantics:
+    event_time: report_date
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告漏斗T30支付金额
+  physical_preferred:
+    table: dws_ec.dws_ad_df_ad_funnel_transform_data
+    field: t30_pay_amt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_delivery_cost_amt
+  label: 广告投放消耗金额
+  aliases:
+  - 广告消耗
+  - 投放消耗
+  - 广告花费
+  entity: ec_ad_delivery_hourly
+  grain: ad_channel_media_hour
+  aggregation: sum
+  measure: cost
+  filters:
+  - condition: report_date IS NOT NULL
+  time_semantics:
+    event_time: report_date
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告投放消耗金额
+  physical_preferred:
+    table: dwd_ec.dwd_ad_hi_delivery_data
+    field: cost
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_delivery_impression_cnt
+  label: 广告投放曝光数
+  aliases:
+  - 广告曝光数
+  - 投放曝光数
+  entity: ec_ad_delivery_hourly
+  grain: ad_channel_media_hour
+  aggregation: sum
+  measure: impressions
+  filters:
+  - condition: report_date IS NOT NULL
+  time_semantics:
+    event_time: report_date
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告投放曝光数
+  physical_preferred:
+    table: dwd_ec.dwd_ad_hi_delivery_data
+    field: impressions
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_delivery_click_cnt
+  label: 广告投放点击数
+  aliases:
+  - 广告点击数
+  - 投放点击数
+  entity: ec_ad_delivery_hourly
+  grain: ad_channel_media_hour
+  aggregation: sum
+  measure: click_num
+  filters:
+  - condition: report_date IS NOT NULL
+  time_semantics:
+    event_time: report_date
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告投放点击数
+  physical_preferred:
+    table: dwd_ec.dwd_ad_hi_delivery_data
+    field: click_num
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_delivery_download_cnt
+  label: 广告投放下载数
+  aliases:
+  - 广告下载数
+  - 投放下载数
+  entity: ec_ad_delivery_hourly
+  grain: ad_channel_media_hour
+  aggregation: sum
+  measure: download_num
+  filters:
+  - condition: report_date IS NOT NULL
+  time_semantics:
+    event_time: report_date
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告投放下载数
+  physical_preferred:
+    table: dwd_ec.dwd_ad_hi_delivery_data
+    field: download_num
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_tracking_install_device_cnt
+  label: 广告归因安装设备数
+  aliases:
+  - 归因安装设备数
+  - 广告安装设备数
+  entity: ec_ad_tracking_attribution
+  grain: ad_tracking_event_day
+  aggregation: count_distinct
+  measure: device_id
+  filters:
+  - concept: non_natural_ad_tracking
+  - condition: event_name = 'install'
+  time_semantics:
+    event_time: attribution_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告归因安装设备数
+  physical_preferred:
+    table: dwd_ec.dwd_ad_di_tracking_io_data
+    field: device_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_tracking_event_cnt
+  label: 广告归因事件数
+  aliases:
+  - 热云归因事件数
+  - 广告归因明细数
+  entity: ec_ad_tracking_attribution
+  grain: ad_tracking_event_day
+  aggregation: count
+  measure: '1'
+  filters:
+  - concept: non_natural_ad_tracking
+  time_semantics:
+    event_time: attribution_time
+    window: partition_day
+  warehouse: ec
+  layer: dwd
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告归因事件数
+  physical_preferred:
+    table: dwd_ec.dwd_ad_di_tracking_io_data
+    field: event_name
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_waterfall_pay_user_cnt
+  label: 广告瀑布流支付用户数
+  aliases:
+  - 瀑布流支付用户数
+  - 广告瀑布支付用户数
+  entity: ec_ad_waterfall_transform
+  grain: ad_channel_media_day
+  aggregation: sum
+  measure: pay_user_cnt
+  filters:
+  - concept: non_natural_ad_waterfall
+  time_semantics:
+    event_time: report_date
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告瀑布流支付用户数
+  physical_preferred:
+    table: dws_ec.dws_ad_df_ad_transform_data
+    field: pay_user_cnt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_waterfall_pay_amt
+  label: 广告瀑布流支付金额
+  aliases:
+  - 瀑布流支付金额
+  - 广告瀑布支付金额
+  entity: ec_ad_waterfall_transform
+  grain: ad_channel_media_day
+  aggregation: sum
+  measure: pay_amt
+  filters:
+  - concept: non_natural_ad_waterfall
+  time_semantics:
+    event_time: report_date
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告瀑布流支付金额
+  physical_preferred:
+    table: dws_ec.dws_ad_df_ad_transform_data
+    field: pay_amt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_ad_waterfall_cash_pay_amt
+  label: 广告瀑布流现金支付金额
+  aliases:
+  - 瀑布流现金支付金额
+  - 广告瀑布现金支付金额
+  entity: ec_ad_waterfall_transform
+  grain: ad_channel_media_day
+  aggregation: sum
+  measure: cash_payment_amt
+  filters:
+  - concept: non_natural_ad_waterfall
+  time_semantics:
+    event_time: report_date
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: ad
+  source_ref: glossary.metrics.广告瀑布流现金支付金额
+  physical_preferred:
+    table: dws_ec.dws_ad_df_ad_transform_data
+    field: cash_payment_amt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_sku_user_summary_gmv
+  label: 商品用户汇总GMV
+  aliases:
+  - 商品用户汇总成交金额
+  - SKU用户汇总GMV
+  entity: ec_sku_user_summary
+  grain: sku_user_day
+  aggregation: sum
+  measure: total_gmv
+  filters:
+  - condition: stat_date IS NOT NULL
+  time_semantics:
+    event_time: stat_date
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: sku
+  source_ref: glossary.metrics.商品用户汇总GMV
+  physical_preferred:
+    table: dws_ec.dws_sku_di_sku_user_summary_info
+    field: total_gmv
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_sku_user_summary_browse_pv
+  label: 商品用户汇总浏览PV
+  aliases:
+  - 商品用户汇总商详PV
+  - SKU用户汇总浏览PV
+  entity: ec_sku_user_summary
+  grain: sku_user_day
+  aggregation: sum
+  measure: total_browse_pv
+  filters:
+  - condition: stat_date IS NOT NULL
+  time_semantics:
+    event_time: stat_date
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: sku
+  source_ref: glossary.metrics.商品用户汇总浏览PV
+  physical_preferred:
+    table: dws_ec.dws_sku_di_sku_user_summary_info
+    field: total_browse_pv
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_sku_user_summary_valid_order_cnt
+  label: 商品用户汇总有效订单数
+  aliases:
+  - SKU用户汇总有效订单数
+  - 商品用户汇总有效单量
+  entity: ec_sku_user_summary
+  grain: sku_user_day
+  aggregation: sum
+  measure: total_valid_order_cnt
+  filters:
+  - condition: stat_date IS NOT NULL
+  time_semantics:
+    event_time: stat_date
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: sku
+  source_ref: glossary.metrics.商品用户汇总有效订单数
+  physical_preferred:
+    table: dws_ec.dws_sku_di_sku_user_summary_info
+    field: total_valid_order_cnt
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_customer_process_cnt
+  label: 客服工单数
+  aliases:
+  - 工单数
+  - 客服流程数
+  entity: ec_customer_process
+  grain: day
+  aggregation: count_distinct
+  measure: process_instance_id
+  filters:
+  - condition: length(trim(process_instance_id)) > 0
+  time_semantics:
+    event_time: create_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: cus
+  source_ref: glossary.metrics.客服工单数
+  physical_preferred:
+    table: dws_ec.dws_cus_df_process_instance_info
+    field: process_instance_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business
+- name: ec_closed_customer_process_cnt
+  label: 关闭工单数
+  aliases:
+  - 已关闭工单数
+  - 已完结工单数
+  entity: ec_customer_process
+  grain: day
+  aggregation: count_distinct
+  measure: process_instance_id
+  filters:
+  - concept: closed_customer_process
+  time_semantics:
+    event_time: close_time
+    window: partition_day
+  warehouse: ec
+  layer: dws
+  analysis_theme: ops
+  source_data_domain: cus
+  source_ref: glossary.metrics.关闭工单数
+  physical_preferred:
+    table: dws_ec.dws_cus_df_process_instance_info
+    field: process_instance_id
+    partition_col: dt
+  verification:
+    source_sql: ''
+    status: demo_unverified
+  review_level: business

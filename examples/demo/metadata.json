@@ -1,0 +1,30 @@
+{
+  "ec:dwd_ec.dwd_trade_df_order_sku_detail": {
+    "dt": "STRING",
+    "new_order_no": "STRING",
+    "order_amt": "DECIMAL(18,2)",
+    "order_create_type": "INT",
+    "order_no": "STRING",
+    "order_sku_no": "STRING",
+    "order_status": "INT",
+    "order_time": "TIMESTAMP",
+    "pay_status": "INT",
+    "pay_time": "TIMESTAMP",
+    "sku_no": "STRING",
+    "tenant_id": "STRING"
+  },
+  "ec:dws_ec.dws_trade_order_detail": {
+    "data_dt": "STRING",
+    "first_category_id": "STRING",
+    "order_amt": "DECIMAL(18,2)",
+    "order_create_type": "INT",
+    "order_no": "STRING",
+    "order_sku_no": "STRING",
+    "order_status": "INT",
+    "order_time": "TIMESTAMP",
+    "pay_status": "INT",
+    "pay_time": "TIMESTAMP",
+    "sku_no": "STRING",
+    "tenant_id": "STRING"
+  }
+}

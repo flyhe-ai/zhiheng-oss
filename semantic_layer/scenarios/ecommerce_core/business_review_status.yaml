@@ -1,0 +1,16 @@
+scenario: ecommerce_core
+status: demo
+approved_confirmation_items:
+- confirmation_item: 确认指标口径：电商GMV
+  category: metric_definition
+  approved_by: demo-reviewer
+  note: 合成演示状态，未作生产审核
+pending_confirmation_items:
+- confirmation_item: 确认指标口径：电商有效订单量
+  category: metric_definition
+  approved_by: null
+  note: 合成演示状态，未作生产审核
+- confirmation_item: 确认指标口径：售后退款金额
+  category: metric_definition
+  approved_by: null
+  note: 合成演示状态，未作生产审核

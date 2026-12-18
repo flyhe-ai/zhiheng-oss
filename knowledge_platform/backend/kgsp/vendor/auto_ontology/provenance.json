@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/NVIDIA/auto-ontology",
+  "commit": "fc43a82600e18b19d159c52023f54f5572f537ac",
+  "source": "auto_ontology/server/model_interchange/schemas.py",
+  "modified": false,
+  "sha256": "54e3d56e3ffb1178d5b4bfc2872fce761ede8461c3d8ea0a753f7a0fa7ecfc39"
+}

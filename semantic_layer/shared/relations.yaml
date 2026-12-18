@@ -1,0 +1,385 @@
+version: 2
+description: Shared entity relations and cross-warehouse sameAs mappings.
+relations:
+- name: ec_user_to_ec_order
+  label: 电商用户下单
+  from: ec_user
+  to: ec_order
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_order_to_ec_order_sku
+  label: 电商订单包含订单商品
+  from: ec_order
+  to: ec_order_sku
+  type: one_to_many
+  join:
+    left: order_no
+    right: order_no
+  review_level: data
+- name: ec_order_sku_to_ec_sku
+  label: 订单商品关联SKU
+  from: ec_order_sku
+  to: ec_sku
+  type: many_to_one
+  join:
+    left: sku_no + tenant_id
+    right: sku_no + tenant_id
+  review_level: data
+- name: ec_sku_to_supplier_merchant_mapping
+  label: SKU关联供应商商家映射
+  from: ec_sku
+  to: ec_supplier_merchant_mapping
+  type: many_to_one
+  join:
+    left: supplier_id + merchant_id
+    right: supplier_id + merchant_id
+  review_level: data
+- name: ec_order_to_ec_refund
+  label: 电商订单关联退款流水
+  from: ec_order
+  to: ec_refund
+  type: one_to_many
+  join:
+    left: order_no
+    right: order_no
+  review_level: data
+- name: ec_order_to_ec_after_sales
+  label: 电商订单关联售后单
+  from: ec_order
+  to: ec_after_sales
+  type: one_to_one_latest
+  join:
+    left: order_no
+    right: order_no
+  review_level: data
+- name: ec_user_to_behavior_event
+  label: 电商用户触发行为事件
+  from: ec_user
+  to: ec_behavior_event
+  type: one_to_many
+  join:
+    left: uuid
+    right: uuid
+  review_level: data
+- name: ec_user_to_ec_login_event
+  label: 电商用户关联登录行为日明细
+  from: ec_user
+  to: ec_login_event
+  type: one_to_many
+  join:
+    left: uuid
+    right: uuid
+  review_level: data
+- name: ec_user_to_ec_login_event_hourly
+  label: 电商用户关联登录行为小时明细
+  from: ec_user
+  to: ec_login_event_hourly
+  type: one_to_many
+  join:
+    left: uuid
+    right: uuid
+  review_level: data
+- name: ec_user_to_ec_cart
+  label: 电商用户加购商品
+  from: ec_user
+  to: ec_cart
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_sku_to_ec_cart
+  label: SKU被加入购物车
+  from: ec_sku
+  to: ec_cart
+  type: one_to_many
+  join:
+    left: sku_no + tenant_id
+    right: sku_no + tenant_id
+  review_level: data
+- name: ec_user_to_ec_sku_browse
+  label: 电商用户浏览商品
+  from: ec_user
+  to: ec_sku_browse
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_sku_to_ec_sku_browse
+  label: SKU被浏览
+  from: ec_sku
+  to: ec_sku_browse
+  type: one_to_many
+  join:
+    left: sku_no + tenant_id
+    right: sku_no + tenant_id
+  review_level: data
+- name: ec_order_to_ec_shipping
+  label: 电商订单关联物流运单
+  from: ec_order
+  to: ec_shipping
+  type: one_to_many
+  join:
+    left: order_no
+    right: order_no
+  review_level: data
+- name: ec_order_to_ec_comment
+  label: 电商订单关联商品评论
+  from: ec_order
+  to: ec_comment
+  type: one_to_many
+  join:
+    left: order_no
+    right: order_no
+  review_level: data
+- name: ec_sku_to_ec_comment
+  label: SKU关联商品评论
+  from: ec_sku
+  to: ec_comment
+  type: one_to_many
+  join:
+    left: sku_no + tenant_id
+    right: sku_no + tenant_id
+  review_level: data
+- name: ec_user_to_ec_coupon
+  label: 电商用户领取优惠券
+  from: ec_user
+  to: ec_coupon
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_order_to_ec_coupon
+  label: 电商订单使用优惠券
+  from: ec_order
+  to: ec_coupon
+  type: one_to_many
+  join:
+    left: order_no
+    right: order_no
+  review_level: data
+- name: ec_order_to_ec_ad_order_attribution
+  label: 电商订单关联广告归因
+  from: ec_order
+  to: ec_ad_order_attribution
+  type: one_to_many
+  join:
+    left: order_no
+    right: order_no
+  review_level: data
+- name: ec_user_to_ec_ad_order_attribution
+  label: 电商用户关联广告归因订单
+  from: ec_user
+  to: ec_ad_order_attribution
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_ad_register_attribution
+  label: 电商用户关联广告归因注册
+  from: ec_user
+  to: ec_ad_register_attribution
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_ad_login_attribution
+  label: 电商用户关联广告归因登录
+  from: ec_user
+  to: ec_ad_login_attribution
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_ad_tracking_attribution
+  label: 电商用户关联热云广告归因明细
+  from: ec_user
+  to: ec_ad_tracking_attribution
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_ad_tracking_attribution_hourly
+  label: 电商用户关联热云广告归因小时明细
+  from: ec_user
+  to: ec_ad_tracking_attribution_hourly
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_outbound_call
+  label: 电商用户关联运营外呼
+  from: ec_user
+  to: ec_outbound_call
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_sms
+  label: 电商用户关联运营短信
+  from: ec_user
+  to: ec_sms
+  type: one_to_many_nullable
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_search_recommend_event
+  label: 电商用户触发搜索推荐事件
+  from: ec_user
+  to: ec_search_recommend_event
+  type: one_to_many
+  join:
+    left: uuid
+    right: user_uuid
+  review_level: data
+- name: ec_sku_to_ec_search_recommend_event
+  label: SKU关联搜索推荐事件
+  from: ec_sku
+  to: ec_search_recommend_event
+  type: one_to_many
+  join:
+    left: sku_no
+    right: sku_no
+  review_level: data
+- name: ec_user_to_ec_user_category_tag
+  label: 电商用户关联品类偏好
+  from: ec_user
+  to: ec_user_category_tag
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_user_brand_tag
+  label: 电商用户关联品牌偏好
+  from: ec_user
+  to: ec_user_brand_tag
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_user_coupon_tag
+  label: 电商用户关联营销偏好
+  from: ec_user
+  to: ec_user_coupon_tag
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_user_behavior_tag
+  label: 电商用户关联行为标签
+  from: ec_user
+  to: ec_user_behavior_tag
+  type: one_to_one
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_user_summary
+  label: 电商用户关联用户汇总
+  from: ec_user
+  to: ec_user_summary
+  type: one_to_one
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_user_terminal_funnel
+  label: 电商用户关联终端漏斗
+  from: ec_user
+  to: ec_user_terminal_funnel
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_user_maori_tag
+  label: 电商用户关联品类毛利标签
+  from: ec_user
+  to: ec_user_maori_tag
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_order_sku_to_ec_order_behavior_attribution
+  label: 订单商品关联行为归因
+  from: ec_order_sku
+  to: ec_order_behavior_attribution
+  type: one_to_one
+  join:
+    left: order_sku_no
+    right: order_sku_no
+  review_level: data
+- name: ec_sku_to_ec_order_behavior_attribution
+  label: SKU关联订单行为归因
+  from: ec_sku
+  to: ec_order_behavior_attribution
+  type: one_to_many
+  join:
+    left: sku_no
+    right: sku_no
+  review_level: data
+- name: ec_sku_to_ec_sku_user_summary
+  label: SKU关联商品用户行为汇总
+  from: ec_sku
+  to: ec_sku_user_summary
+  type: one_to_many
+  join:
+    left: sku_no + tenant_id
+    right: sku_no + tenant_id
+  review_level: data
+- name: ec_user_to_ec_sku_user_summary
+  label: 电商用户关联商品用户行为汇总
+  from: ec_user
+  to: ec_sku_user_summary
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_order_behavior_attribution
+  label: 电商用户关联订单行为归因
+  from: ec_user
+  to: ec_order_behavior_attribution
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+- name: ec_user_to_ec_customer_process
+  label: 电商用户关联客服工单
+  from: ec_user
+  to: ec_customer_process
+  type: one_to_many
+  join:
+    left: user_id
+    right: user_id
+  review_level: data
+same_as:
+- name: fin_user_same_as_ec_user
+  label: 金融用户与电商用户映射
+  left: fin_user
+  right: ec_user
+  rule: finance_user_id + tenant_id maps to ec user_id/uuid through the finance user reference.
+  physical_mapping:
+    table: ods_finance_gateway.ods_fdm_t_finance_user_ref
+    left_key: finance_user_id
+    right_key: ex_user_id
+    tenant_key: tenant_id
+    valid_condition: enable = 1
+  review_level: data
